@@ -132,7 +132,7 @@ pre{white-space:pre-wrap;word-break:break-all;background:#f7f7f7;border:1px dash
 <section class="step" id="s5"><div class="card"><h2>5. 希望する曜日・時間帯</h2>
 <span class="q" style="margin-top:4px">使いたい時間をタップしてください<span class="req">必須</span><span class="hint">　曜日や時刻の見出しをタップすると、列や行をまとめて選べます</span></span>
 <div id="grid"></div>
-<div class="legend">記号は居宅介護の空きの目安です（<span id="gdate"></span>現在）。<b style="color:#2d8a63">◎</b> 受入可能　<b style="color:#d98b2b">△</b> 要相談　× 受入枠なし</div>
+<div class="legend">記号は<span id="gname">居宅介護の空き</span>の目安です（<span id="gdate"></span>現在）。<b style="color:#2d8a63">◎</b> 受入可能　<b style="color:#d98b2b">△</b> 要相談　× 受入枠なし</div>
 <div data-c="jikan_x" data-m="1" data-o="夜間も希望=夜間（22時〜朝6時）も希望|まだ決まっていない"></div>
 <span class="q">回数</span><div data-c="kaisu" data-o="週1回|週2〜3回|週4〜5回|毎日|月に数回|まだ決まっていない"></div>
 <span class="q">1回の長さ</span><div data-c="nagasa" data-o="30分|1時間|2時間|3時間以上|まだ決まっていない"></div>
@@ -193,11 +193,13 @@ f.addEventListener('change',function(e){ /* 「わからない」「まだ決ま
  else if(t.type==='checkbox'&&t.checked){[].forEach.call(f.elements[t.name],function(x){if(/^(わからない|まだ決まっていない)$/.test(x.value))x.checked=false})}
  paint()});
 /* 曜日×時間の表 */
-function mark(d,s){return U.kyotaku[s].charAt(d)}
+function tab(){var g=V('seibetsu'),h=V('helper');if((g==='女性'||h==='女性を希望')&&U.kyotaku_f)return U.kyotaku_f;if(h==='男性を希望'&&g!=='女性'&&U.kyotaku_m)return U.kyotaku_m;return U.kyotaku}
+function tabName(){var t=tab();return t===U.kyotaku_f?'女性ヘルパーの空き':t===U.kyotaku_m?'男性ヘルパーの空き':'居宅介護の空き'}
+function mark(d,s){return tab()[s].charAt(d)}
 function drawGrid(){var h='<table class="g"><tr><th class="t"></th>'+U.days.map(function(d,i){return'<th data-col="'+i+'">'+d+'</th>'}).join('')+'</tr>';
  U.slots.forEach(function(s){h+='<tr><th class="t" data-row="'+s+'">'+parseInt(s,10)+'〜'+(parseInt(s,10)+2)+'時</th>'+U.days.map(function(d,i){var m=mark(i,s),k=i+'-'+s;
   return'<td><button type="button" data-k="'+k+'" aria-label="'+d+'曜 '+U.label(s)+' '+m+'" aria-pressed="'+(sel[k]?'true':'false')+'" class="'+(m==='◎'?'ok':m==='△'?'tri':'')+(sel[k]?' on':'')+'">'+m+'</button></td>'}).join('')+'</tr>'});
- $('grid').innerHTML=h+'</table>'}
+ $('grid').innerHTML=h+'</table>';$('gname').textContent=tabName()}
 $('grid').addEventListener('click',function(e){var t=e.target,ks=[];
  if(t.dataset.k)ks=[t.dataset.k];else if(t.dataset.col)ks=U.slots.map(function(s){return t.dataset.col+'-'+s});else if(t.dataset.row)ks=U.days.map(function(d,i){return i+'-'+t.dataset.row});else return;
  var all=ks.every(function(k){return sel[k]});ks.forEach(function(k){if(all)delete sel[k];else sel[k]=1});
@@ -246,12 +248,15 @@ function shindan(a){var S=[],T=[],k=a.komari,sh=a.shogai,jo=a.jotai,has=function
  if(a.chiiki==='札幌市以外')T.push('お住まいが札幌市以外の場合、るみなすでは対応できないことがあります。まずはご相談ください。');
  if(has('医療的ケア'))T.push('たんの吸引などの医療的なケアは、対応できるヘルパーと医師の指示が必要です。くわしくは面談で伺います。');
  return{S:S,T:T}}
-function matchHTML(a){var c=matchCount(),n=c['◎']+c['△']+c['×'],x=V('jikan_x');
+function matchHTML(a){var c=matchCount(),n=c['◎']+c['△']+c['×'],x=V('jikan_x'),r=shindan(a),ts=r.S.map(function(s){return s.t}).join('|');
+ var kyo=ts.indexOf('居宅介護')>=0,ju=ts.indexOf('重度訪問介護')>=0&&!U.juho&&ts.indexOf('いまの区分では')<0,ido=ts.indexOf('移動支援（札幌市）')>=0&&!U.ido;
+ var pre=ju?'<div class="todo"><b>長い時間や夜間の支援（重度訪問介護）は、いま新しい受け入れ枠がありません。</b>'+(kyo?'短い時間の居宅介護（ホームヘルプ）としての空きは、下のとおりです。':'ご希望はお聞かせください。枠が空いたときにご案内します。')+'</div>':(ido&&!kyo)?'<div class="todo"><b>移動支援は、いま新しい受け入れ枠がありません。</b>ご希望はお聞かせください。枠が空いたときにご案内します。</div>':'';
+ if((ju||ido)&&!kyo)return pre+'<small class="n">時間の空きの表は居宅介護（ホームヘルプ）のものなので、今回のご希望には当てはまりません。</small>';
  if(!n)return'<div class="todo">'+(x.indexOf('夜間も希望')>=0?'夜間（22時〜朝6時）のご希望は、個別にご相談となります。':'希望の時間が決まっていないとのこと、空きの表を見ながら、一緒に考えます。')+'</div>';
  var m=c['×']===0&&c['△']===0?'<b>ご希望の時間は、いま受け入れできる見込みです。</b>':c['◎']===0&&c['△']===0?'<b>ご希望の時間は、いま空きがありません。</b>ほかの曜日や時間もご検討いただけると、ご案内しやすくなります。':c['×']===0?'<b>ご希望の時間は、調整すれば受け入れできる見込みです。</b>':'<b>ご希望の時間の一部は、いま空きがありません。</b>';
- var h='<div class="svc">'+m+'<br>選んだ '+n+' 枠のうち、◎ 受入可能 '+c['◎']+' 枠、△ 要相談 '+c['△']+' 枠、× 受入枠なし '+c['×']+' 枠<br><small>希望：'+a.jikan+'</small></div>';
+ var h=pre+'<div class="svc">'+(ju?m.replace('ご希望の時間は','居宅介護としては、ご希望の時間は'):m)+'<br>選んだ '+n+' 枠のうち、◎ 受入可能 '+c['◎']+' 枠、△ 要相談 '+c['△']+' 枠、× 受入枠なし '+c['×']+' 枠<br><small>希望：'+a.jikan+'</small></div>';
  if(x.indexOf('夜間も希望')>=0)h+='<div class="todo">夜間（22時〜朝6時）のご希望は、個別にご相談となります。</div>';
- return h+'<small class="n">この照合は、居宅介護（ホームヘルプ）の空きとの比較です（'+U.date+'現在）。'+((!U.juho||!U.ido)?'重度訪問介護と移動支援は、いま新しい受け入れ枠がありません。':'')+'</small>'}
+ return h+'<small class="n">この照合は、居宅介護（ホームヘルプ）の'+(tab()===U.kyotaku?'空き':tabName())+'との比較です（'+U.date+'現在）。'+((!U.juho||!U.ido)?'重度訪問介護と移動支援は、いま新しい受け入れ枠がありません。':'')+'</small>'}
 /* 送る文面 */
 function chk(s){s=s.replace(/\s/g,'');var n=0;for(var i=0;i<s.length;i++)n=(n+s.charCodeAt(i))%97;return(n<10?'0':'')+n}
 function rows(a,r){var who=a.who;if(who==='ご家族'&&a.zokugara)who+='（'+oth(a.zokugara,a.zokugara_o)+'）';if(who==='その他')who+='（'+[a.tachiba==='その他'?'':a.tachiba,a.tachiba_o].filter(Boolean).join('／')+'）';
@@ -274,6 +279,7 @@ function check(n){var a=A(),m=[];
  if(n===5){if(!a.jikan)m.push('希望する曜日・時間帯（決まっていなければ「まだ決まっていない」）')}
  var e=$('s'+n).querySelector('.err');if(e){e.textContent=m.length?'次の項目を選んでください：'+m.join('、'):'';e.style.display=m.length?'block':'none'}return!m.length}
 function go(n){if(n>cur&&cur>=1&&cur<=5&&!check(cur))return;if(cur===0&&n===1&&!t0)t0=Date.now();
+ if(n===5)drawGrid();
  if(n===6||n===7){var a=A(),r=shindan(a);
   $('match').innerHTML=matchHTML(a);$('svcs').innerHTML=r.S.map(function(s){return'<div class="svc'+(s.o?' o':'')+'"><b>'+s.t+'</b><br>'+s.d+'<br><small>→ '+s.n+'</small></div>'}).join('');
   $('todos').innerHTML=r.T.map(function(t){return'<div class="todo">'+t+'</div>'}).join('');
