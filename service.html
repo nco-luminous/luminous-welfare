@@ -1342,8 +1342,9 @@
 <section class="page-hero">
   <div class="hero-badge">ご利用をお考えの方・相談支援事業所の方へ</div>
   <h1>居宅介護の新規ご相談を<br class="sp">受付中です</h1>
-  <p>札幌市清田区・厚別区・豊平区・白石区を中心に対応しています。ご希望の曜日・時間帯をお知らせいただければ、受入可否を確認のうえご連絡します。</p>
-  <a href="#availability" class="btn btn-primary">📅 受入状況を見る</a>
+  <p>札幌市清田区・厚別区・豊平区・白石区を中心に対応しています。「ご利用診断」で希望の曜日・時間帯をタップすると、空きとの照合と、使えそうなサービスがその場で分かります。</p>
+  <a href="shindan.html" class="btn btn-primary">🔍 ご利用診断をする（3分）</a>
+  <a href="#availability" class="btn btn-primary" style="margin-left:8px">📅 受入状況を見る</a>
 </section>
 
 <!-- ===== 受入可能枠 ===== -->
@@ -1351,15 +1352,15 @@
   <div class="section-inner">
     <span class="section-label">Availability</span>
     <h2 class="section-title">現在の受入可能枠</h2>
-    <p class="section-desc">居宅介護の曜日・時間帯別の目安です。ご希望の枠が△でも、調整により対応できる場合があります。</p>
+    <p class="section-desc">居宅介護の曜日・時間帯別の目安です（2時間ごと）。ご希望の枠が△でも、調整により対応できる場合があります。「ご利用診断」では、希望の時間をタップして空きと照合できます。</p>
     <div class="avail-head">
       <strong>居宅介護　曜日・時間帯別</strong>
-      <span class="avail-date">受入状況：2026年11月8日現在</span>
+      <span class="avail-date">受入状況：<span id="avail-date">2026年11月8日</span>現在</span>
     </div>
     <div class="avail-wrap">
       <table class="avail">
         <thead><tr><th>時間帯</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th>土</th><th>日</th></tr></thead>
-        <tbody><tr><th>6:00〜8:00</th><td class="tri">△</td><td class="tri">△</td><td class="tri">△</td><td class="tri">△</td><td class="tri">△</td><td class="tri">△</td><td class="tri">△</td></tr><tr><th>8:00〜18:00</th><td class="tri">△</td><td class="ok">◎</td><td class="ok">◎</td><td class="tri">△</td><td class="ok">◎</td><td class="ok">◎</td><td class="tri">△</td></tr><tr><th>18:00〜22:00</th><td class="ok">◎</td><td class="tri">△</td><td class="tri">△</td><td class="tri">△</td><td class="ok">◎</td><td class="ok">◎</td><td class="tri">△</td></tr></tbody>
+        <tbody id="avail-body"><tr><td colspan="8">読み込み中です。表示されないときは、お電話でお問い合わせください。</td></tr></tbody>
       </table>
     </div>
     <div class="legend">
@@ -1371,7 +1372,7 @@
     ※重度訪問介護・移動支援は現在、新規受入枠がありません。今後の体制により再開しますので、ご希望はお聞かせください。</p>
     <div class="cta-row">
       <a class="btn btn-green" href="tel:0118877166">📞 011-887-7166（平日 9:00〜17:00）</a>
-      <a class="btn btn-line" href="https://line.me/ti/p/@399mlibt" target="_blank" rel="noopener">💬 LINE公式 @399mlibt</a>
+      <a class="btn btn-line" href="shindan.html">🔍 ご利用診断で空きを照合する</a>
       <a class="btn btn-ghost" href="index.html#contact">✉️ フォームで相談</a>
     </div>
   </div>
@@ -1445,14 +1446,14 @@
     <span class="section-label">Flow</span>
     <h2 class="section-title">ご相談からサービス開始までの流れ</h2>
     <div class="flow-steps" style="margin-top:20px">
-      <div class="flow-step"><div class="flow-num">1</div><h4>ご相談</h4><p>電話・LINEで、支援内容と希望曜日・時間帯をお知らせください。受入可否を確認のうえご連絡します。</p></div>
+      <div class="flow-step"><div class="flow-num">1</div><h4>ご利用診断</h4><p>質問をタップで選び、結果を公式LINEで送ってください。お名前は仮名でかまいません。3営業日以内に、受入可否をお返事します。お電話でも承ります。</p></div>
       <div class="flow-step"><div class="flow-num">2</div><h4>面談・アセスメント</h4><p>管理者（サ責）がご本人・ご家族・相談員様と、必要な支援と医療的配慮を確認します。</p></div>
       <div class="flow-step"><div class="flow-num">3</div><h4>契約・計画作成</h4><p>重要事項説明と契約のうえ、居宅介護計画を作成しご同意いただきます。他事業所との時間調整もここで確定します。</p></div>
       <div class="flow-step"><div class="flow-num">4</div><h4>サービス開始</h4><p>担当ヘルパーへの文書指示と同行で開始。毎月のモニタリング結果を相談員様へ共有します。</p></div>
     </div>
 
-    <h3 style="margin-top:44px;font-size:1.15rem;color:#357f63">ご相談時に教えていただきたい4点</h3>
-    <p class="lead-note">この4点がわかると、受入可否をすぐにお返事できます。氏名などの個人情報はお電話・面談時にお伺いします。</p>
+    <h3 style="margin-top:44px;font-size:1.15rem;color:#357f63">ご利用診断でお聞きする主な4点</h3>
+    <p class="lead-note">この4点がわかると、受入可否をすぐにお返事できます。氏名・住所などの個人情報は、受け入れが決まったあとの面談でお伺いします。</p>
     <ul class="check-list">
       <li><b>希望する曜日・時間帯</b>受入枠との照合に使います</li>
       <li><b>希望する支援内容</b>身体介護／家事援助／通院等介助</li>
@@ -1461,7 +1462,7 @@
     </ul>
     <div class="cta-row">
       <a class="btn btn-green" href="tel:0118877166">📞 011-887-7166</a>
-      <a class="btn btn-line" href="https://line.me/ti/p/@399mlibt" target="_blank" rel="noopener">💬 LINEで相談</a>
+      <a class="btn btn-line" href="shindan.html">🔍 ご利用診断をする</a>
       <a class="btn btn-ghost" href="index.html#contact">✉️ お問い合わせフォーム</a>
     </div>
     <p class="lead-note" style="text-align:center">受付 平日 9:00〜17:00　FAX 011-887-7619　メール nco.luminous.tetuya@gmail.com</p>
@@ -1527,6 +1528,7 @@
       <h4>サイトメニュー</h4>
       <ul>
         <li><a href="service.html">サービス案内（受入状況）</a></li>
+        <li><a href="shindan.html">ご利用診断</a></li>
         <li><a href="recruit.html">採用情報</a></li>
         <li><a href="index.html#about">事業所概要</a></li>
         <li><a href="index.html#sns">SNS・最新情報</a></li>
@@ -1589,6 +1591,13 @@
 
     targets.forEach(function(el){ observer.observe(el); });
   })();
+</script>
+<script src="ukeire.js"></script>
+<script>
+  (function(){var U=window.UKEIRE,b=document.getElementById('avail-body');if(!U||!b)return;
+    var c={'◎':'ok','△':'tri','×':'ng'};
+    b.innerHTML=U.slots.map(function(s){return '<tr><th>'+U.label(s)+'</th>'+U.days.map(function(d,i){var m=U.kyotaku[s].charAt(i);return '<td class="'+c[m]+'">'+m+'</td>'}).join('')+'</tr>'}).join('');
+    document.getElementById('avail-date').textContent=U.date;})();
 </script>
 </body>
 </html>

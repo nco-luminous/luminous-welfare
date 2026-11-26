@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ご利用診断｜指定障がい福祉事業所るみなす（札幌市清田区）</title>
+<meta name="description" content="かんたんな質問をタップで答えるだけで、使えそうな障がい福祉サービスと、希望の曜日・時間帯の空き状況が分かります。お名前は仮名でかまいません。">
+<script>if (window.top !== window.self) { try { window.top.location = window.self.location; } catch (e) { document.documentElement.style.display = "none"; } }</script>
+<style>
+:root{--p:#6bab8e;--pd:#357f63;--pl:#e9f5ef;--o:#e9a94b;--ink:#2c3e3a;--line:#d5e6de;--bg:#f6faf8}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.8;font-size:16px}
+.wrap{max-width:720px;margin:0 auto;padding:16px}
+header{background:linear-gradient(160deg,#6bab8e,#8cc7d8);color:#fff;border-radius:18px;padding:20px}
+header a{color:#fff;font-size:.85rem}
+header h1{margin:2px 0 4px;font-size:1.6rem}
+.bar{height:8px;background:#dfeee7;border-radius:99px;margin:14px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--p);transition:width .3s}
+.barn{font-size:.82rem;color:#5f7a72;text-align:right}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0}
+h2{font-size:1.15rem;margin:0 0 8px;color:var(--pd);border-left:6px solid var(--o);padding-left:10px}
+.q{display:block;font-weight:700;margin:16px 0 6px}
+.hint{font-size:.84rem;color:#5f7a72;font-weight:400}
+.req{color:#c0392b;font-size:.78rem;margin-left:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{border:2px solid var(--line);border-radius:99px;padding:8px 16px;background:#fff;cursor:pointer;font-size:.98rem;user-select:none}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts label.on{background:var(--pl);border-color:var(--p);font-weight:700;color:var(--pd)}
+.opts label:focus-within{outline:3px solid #b9dccb}
+input[type=text],textarea{width:100%;padding:10px;border:1px solid #b9d5c9;border-radius:10px;font-size:1rem;font-family:inherit;margin-top:8px}
+textarea{min-height:72px}
+.sub{display:none;background:#f3f9f6;border-radius:12px;padding:6px 14px 14px;margin-top:10px}
+.other{display:none}
+button{font-family:inherit;font-size:1.05rem;font-weight:700;border:0;border-radius:99px;padding:13px 28px;cursor:pointer;background:var(--p);color:#fff}
+button.ghost{background:#fff;color:var(--pd);border:2px solid var(--p)}
+button.line{background:#06c755;width:100%;font-size:1.15rem;padding:16px}
+button.mini{font-size:.85rem;padding:6px 14px}
+.nav{display:flex;gap:10px;justify-content:space-between;margin:16px 0}
+.step{display:none}.step.show{display:block}
+.err{color:#c0392b;font-weight:700;display:none;margin:8px 0}
+.svc{border-left:6px solid var(--p);background:#f1f9f5;border-radius:10px;padding:10px 14px;margin:10px 0}
+.svc.o{border-color:#b7b7b7;background:#f7f7f7}
+.svc b{font-size:1.05rem}
+.todo{background:#fff8ea;border-radius:10px;padding:10px 14px;margin:10px 0}
+small.n{display:block;color:#5f7a72;font-size:.82rem;margin-top:6px}
+table.g{width:100%;border-collapse:separate;border-spacing:3px;table-layout:fixed}
+table.g th{font-size:.8rem;font-weight:700;color:var(--pd);padding:2px 0;cursor:pointer}
+table.g th.t{width:4.6em;text-align:right;padding-right:4px;white-space:nowrap}
+table.g td{padding:0}
+table.g td button{width:100%;padding:9px 0;border-radius:10px;background:#fff;border:2px solid var(--line);color:#9aa;font-size:.95rem;font-weight:900}
+table.g td button.ok{color:#2d8a63}table.g td button.tri{color:#d98b2b}
+table.g td button.on{background:var(--p);border-color:var(--pd);color:#fff}
+.legend{font-size:.82rem;color:#5f7a72;margin-top:6px}
+table.c{width:100%;border-collapse:collapse;font-size:.93rem}
+table.c th,table.c td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+table.c th{width:7.5em;color:var(--pd);white-space:nowrap}
+pre{white-space:pre-wrap;word-break:break-all;background:#f7f7f7;border:1px dashed #9bb;border-radius:10px;padding:12px;font-size:.86rem;font-family:inherit;margin:8px 0}
+.no{font-size:1.4rem;font-weight:900;color:var(--pd);letter-spacing:.06em}
+.hp{position:absolute;left:-9999px}
+@media print{.noprint,.nav,header a{display:none!important}body{background:#fff}}
+</style></head><body><div class="wrap">
+<header><a href="service.html">← るみなす サービス案内へ戻る</a><h1>ご利用診断</h1>
+<div>質問をタップで選ぶだけで、使えそうなサービスと、希望の時間の空きが分かります。3分ほどです。</div></header>
+<div class="bar noprint"><i id="bar"></i></div><div class="barn noprint" id="barn"></div>
+
+<form id="f" onsubmit="return false" autocomplete="off">
+<input class="hp" type="text" name="website" tabindex="-1" aria-hidden="true">
+
+<section class="step show" id="s0"><div class="card"><h2>はじめに</h2>
+<p style="margin:0">・お名前は<b>仮名（ニックネーム）</b>です。住所や電話番号は聞きません。<br>
+・ほとんどの質問は、タップで選ぶだけです。「わからない」も選べます。<br>
+・回答は、この画面の中だけで整理されます。<b>送るかどうかは、最後にご自身で決められます。</b><br>
+・送っていただいた内容は、ご相談への回答と、受け入れができるかの検討のためだけに使います。ほかの人や機関には渡しません。区役所や相談支援事業所へおつなぎするときは、あらためて確認します。<br>
+・ご利用に至らなかった場合、いただいた内容は1年以内に消します。お問い合わせは るみなす（011-887-7166）へ。</p></div>
+<div class="nav"><span></span><button type="button" data-go="1">はじめる</button></div></section>
+
+<section class="step" id="s1"><div class="card"><h2>1. 記入している方</h2>
+<span class="q">あなたはどなたですか<span class="req">必須</span></span>
+<div data-c="who" data-o="ご本人|ご家族|担当相談員|関係施設=関係施設（病院・施設・学校など）|その他=その他（上にない方）"></div>
+<div class="sub" data-who="ご家族"><span class="q">ご本人から見た関係</span>
+<div data-c="zokugara" data-o="母|父|配偶者|きょうだい|子|祖父母|その他"></div><input class="other" data-for="zokugara" type="text" name="zokugara_o" maxlength="20" placeholder="例：おば"></div>
+<div class="sub" data-who="担当相談員"><span class="q">相談支援事業所のお名前<span class="req">必須</span></span><input type="text" name="soudan" maxlength="40" placeholder="例：相談室○○">
+<span class="q">サービス等利用計画</span><div data-c="keikaku" data-o="作成済み|作成中|これから|セルフプラン"></div>
+<span class="q">支給決定</span><div data-c="kettei" data-o="決定している|申請中|これから"></div>
+<div class="sub" id="ryo"><span class="q">決定している支給量<span class="hint">　1か月あたり。分かるものだけ</span></span>
+<span class="hint">居宅介護（身体介護）</span><div data-c="ryo_shintai" data-o="10時間まで|20時間まで|30時間まで|50時間まで|50時間より多い"></div>
+<span class="hint">居宅介護（家事援助）</span><div data-c="ryo_kaji" data-o="10時間まで|20時間まで|30時間まで|30時間より多い"></div>
+<span class="hint">通院等介助</span><div data-c="ryo_tsuin" data-o="5時間まで|10時間まで|10時間より多い"></div>
+<span class="hint">重度訪問介護</span><div data-c="ryo_juho" data-o="100時間まで|200時間まで|300時間まで|300時間より多い"></div>
+<span class="hint">移動支援</span><div data-c="ryo_ido" data-o="10時間まで|20時間まで|30時間まで|30時間より多い"></div></div></div>
+<div class="sub" data-who="関係施設"><span class="q">施設の種類</span>
+<div data-c="shisetsu" data-o="病院|入所施設|グループホーム|学校|通所・就労の事業所|その他"></div><input class="other" data-for="shisetsu" type="text" name="shisetsu_o" maxlength="30" placeholder="例：訪問看護ステーション">
+<span class="q">施設のお名前<span class="hint">　書ける範囲で</span></span><input type="text" name="shisetsu_mei" maxlength="40" placeholder="例：○○病院 地域連携室">
+<span class="q">退院・退所の予定</span><div data-c="taiin" data-o="1か月以内|1〜3か月以内|3か月より先|未定|予定はない"></div></div>
+<div class="sub" data-who="その他"><span class="q">お立場</span>
+<div data-c="tachiba" data-o="ケアマネジャー|民生委員|友人・知人|行政の方|その他"></div>
+<span class="q">くわしく教えてください<span class="hint">　ご本人との関係や、ご相談のいきさつなど</span></span><textarea name="tachiba_o" maxlength="120" placeholder="例：近所に住んでいて、ときどき様子を見に行っています"></textarea></div>
+<p class="err"></p></div>
+<div class="nav"><button type="button" class="ghost" data-go="0">戻る</button><button type="button" data-go="2">次へ</button></div></section>
+
+<section class="step" id="s2"><div class="card"><h2>2. サービスを使う方のこと</h2>
+<span class="q">仮名（ニックネーム）<span class="req">必須</span><span class="hint">　本名でなくてかまいません</span></span>
+<input type="text" name="kamei" maxlength="12" placeholder="例：そら"> <button type="button" class="ghost mini" id="omakase">おまかせで決める</button>
+<span class="q">年代<span class="req">必須</span></span><div data-c="nendai" data-o="18歳未満|18〜39歳|40〜64歳|65歳以上"></div>
+<span class="q">性別<span class="hint">　ヘルパーの調整に使います</span></span><div data-c="seibetsu" data-o="女性|男性|答えない"></div>
+<span class="q">お住まいの地域<span class="req">必須</span></span><div data-c="chiiki" data-o="清田区|豊平区|白石区|厚別区|南区|中央区|東区|北区|西区|手稲区|札幌市以外"></div>
+<span class="q">いまの暮らし</span><div data-c="kurashi" data-o="一人暮らし|家族と同居|入院中|施設に入所中|グループホーム|その他"></div><input class="other" data-for="kurashi" type="text" name="kurashi_o" maxlength="30" placeholder="例：友人と同居">
+<p class="err"></p></div>
+<div class="nav"><button type="button" class="ghost" data-go="1">戻る</button><button type="button" data-go="3">次へ</button></div></section>
+
+<section class="step" id="s3"><div class="card"><h2>3. 障がいや手帳のこと</h2>
+<span class="q">当てはまるもの<span class="hint">　いくつでも</span></span>
+<div data-c="shogai" data-m="1" data-o="体が不自由|難病|知的障がい|精神障がい|発達障がい|目が不自由|その他|わからない"></div><input class="other" data-for="shogai" type="text" name="shogai_o" maxlength="30" placeholder="例：高次脳機能障がい">
+<span class="q">体や行動の様子<span class="hint">　当てはまるものがあれば</span></span>
+<div data-c="jotai" data-m="1" data-o="手足の二つ以上が不自由=手や足の二つ以上が不自由|目が見えにくく一人での外出が難しい=目が見えにくく、一人での外出が難しい|行動面でいつも見守りが要る=行動の面で、いつも見守りが要る"></div>
+<span class="q">障害者手帳</span><div data-c="techo" data-o="持っている|持っていない|わからない"></div>
+<span class="q">受給者証<span class="hint">　障害福祉サービスを使うための証明書です</span></span><div data-c="jukyu" data-o="持っている|申請中|持っていない|わからない"></div>
+<span class="q">障害支援区分<span class="hint">　受給者証に書いてあります</span></span><div data-c="kubun" data-o="区分1=1|区分2=2|区分3=3|区分4=4|区分5=5|区分6=6|まだ・わからない"></div>
+<div class="sub" id="q40"><span class="q">次の病気が原因で、介護が必要になりましたか<span class="hint">　がん（末期）、関節リウマチ、ALS、脳梗塞・脳出血、パーキンソン病、脊髄小脳変性症、初老期の認知症、糖尿病の合併症など（介護保険の特定疾病）</span></span><div data-c="tokutei" data-o="はい|いいえ|わからない"></div></div>
+<span class="q">介護保険の「要介護・要支援」の認定</span><div data-c="kaigo" data-o="受けている|受けていない|わからない"></div>
+<p class="err"></p></div>
+<div class="nav"><button type="button" class="ghost" data-go="2">戻る</button><button type="button" data-go="4">次へ</button></div></section>
+
+<section class="step" id="s4"><div class="card"><h2>4. 困っていること・頼みたいこと</h2>
+<span class="q">当てはまるもの<span class="req">必須</span><span class="hint">　いくつでも</span></span>
+<div data-c="komari" data-m="1" data-o="入浴=お風呂|排せつ=トイレ|食事|着替え・身支度|移乗・体位変換=ベッドや車いすへの移動|掃除・洗濯・調理・買い物=掃除・洗濯・料理・買い物|通院の付き添い|外出・余暇の付き添い=外出・おでかけの付き添い|長時間の見守り=長い時間そばにいてほしい|夜間の支援=夜の支援|医療的ケア=たんの吸引・経管栄養など|家族の負担を減らしたい=家族が休めるよう預かってほしい|日中に通う場所=日中に通える場所がほしい|その他"></div><input class="other" data-for="komari" type="text" name="komari_o" maxlength="40" placeholder="例：薬の管理">
+<span class="q">いつから使いたいですか</span><div data-c="jiki" data-o="できるだけ早く|1〜3か月以内|まだ情報を集めている"></div>
+<span class="q">ヘルパーの性別の希望</span><div data-c="helper" data-o="女性を希望=女性|男性を希望=男性|どちらでも"></div>
+<p class="err"></p></div>
+<div class="nav"><button type="button" class="ghost" data-go="3">戻る</button><button type="button" data-go="5">次へ</button></div></section>
+
+<section class="step" id="s5"><div class="card"><h2>5. 希望する曜日・時間帯</h2>
+<span class="q" style="margin-top:4px">使いたい時間をタップしてください<span class="req">必須</span><span class="hint">　曜日や時刻の見出しをタップすると、列や行をまとめて選べます</span></span>
+<div id="grid"></div>
+<div class="legend">記号は居宅介護の空きの目安です（<span id="gdate"></span>現在）。<b style="color:#2d8a63">◎</b> 受入可能　<b style="color:#d98b2b">△</b> 要相談　× 受入枠なし</div>
+<div data-c="jikan_x" data-m="1" data-o="夜間も希望=夜間（22時〜朝6時）も希望|まだ決まっていない"></div>
+<span class="q">回数</span><div data-c="kaisu" data-o="週1回|週2〜3回|週4〜5回|毎日|月に数回|まだ決まっていない"></div>
+<span class="q">1回の長さ</span><div data-c="nagasa" data-o="30分|1時間|2時間|3時間以上|まだ決まっていない"></div>
+<span class="q">そのほか、伝えておきたいこと<span class="hint">　書かなくてもかまいません</span></span><textarea name="jiyu" maxlength="200"></textarea>
+<p class="err"></p></div>
+<div class="nav"><button type="button" class="ghost" data-go="4">戻る</button><button type="button" data-go="6">診断する</button></div></section>
+</form>
+
+<section class="step" id="s6">
+<div class="card"><h2>希望の時間と、空きの照合</h2><div id="match"></div>
+<small class="n">※空きは目安です。ご本人の状況と、ほかの事業所との兼ね合いで個別に調整します。</small></div>
+<div class="card"><h2>使えそうなサービス</h2><div id="svcs"></div>
+<small class="n">※この結果は目安です。使えるかどうかと時間数は、札幌市（区役所）が決めます。申請から決定まで、2か月ほどかかることがあります。</small></div>
+<div class="card"><h2>次にすること</h2><div id="todos"></div></div>
+<div class="nav noprint"><button type="button" class="ghost" data-go="5">戻る</button><button type="button" data-go="7">るみなすに相談する</button></div>
+<small class="n noprint">相談せずに、このまま閉じてもかまいません。</small></section>
+
+<section class="step" id="s7">
+<div class="card"><h2>内容の確認</h2><p style="margin:0 0 6px">この内容で送ります。直すときは、右の「直す」を押してください。</p>
+<table class="c" id="conf"></table></div>
+<div class="card">
+<label class="q" style="font-weight:400;display:none" id="ryokaiw"><input type="checkbox" id="ryokai"> ご本人、またはご家族の了解を得ています<span class="req">必須</span></label>
+<label class="q" style="font-weight:400"><input type="checkbox" id="doui"> 「はじめに」の内容を読み、相談への対応と受け入れの検討のために使うことに同意します<span class="req">必須</span></label>
+<p class="err" id="err7"></p>
+<button type="button" class="line" id="send">この内容で送る（LINEが開きます）</button>
+<small class="n">LINEが開くと、内容が入った状態になります。<b>LINEの送信ボタンを押すと、受付になります。</b>ご自身のLINEから送るので、お返事は同じトークに届きます。連絡先の入力は要りません。</small>
+<small class="n">LINEを使っていない方は、お電話ください。011-887-7166（平日 9:00〜17:00）。「ご利用診断をしました」とお伝えください。</small></div>
+<div class="nav"><button type="button" class="ghost" data-go="6">戻る</button><span></span></div></section>
+
+<section class="step" id="s8">
+<div class="card"><h2>送信の控え</h2>
+<p style="margin:0">受付番号</p><div class="no" id="uno"></div>
+<p style="margin:6px 0 0">LINEで送信ボタンを押すと、受付になります。<b>3営業日以内</b>に、同じトークへお返事します。送った内容は、LINEのトークにも残ります。</p>
+<div class="noprint" style="margin-top:10px"><button type="button" class="line" id="again">LINEをもう一度開く</button>
+<small class="n">LINEが開かないときは、下の内容をコピーして、公式LINE（@399mlibt）に貼り付けて送ってください。</small>
+<button type="button" class="ghost mini" id="copy">内容をコピーする</button> <button type="button" class="ghost mini" onclick="window.print()">控えを印刷・保存する</button><small class="n" id="copied"></small></div>
+<pre id="out"></pre></div>
+<div class="card"><h2>診断の結果（控え）</h2><div id="svcs2"></div><div id="todos2"></div></div>
+<div class="nav noprint"><a href="service.html"><button type="button" class="ghost">サービス案内へ戻る</button></a><span></span></div></section>
+</div>
+<script src="ukeire.js"></script>
+<script>
+(function(){
+var U=window.UKEIRE,f=document.getElementById('f'),$=function(i){return document.getElementById(i)},t0=0,sel={},LINEURL='',TXT='';
+/* 選択肢（タップ）を作る */
+document.querySelectorAll('[data-c]').forEach(function(d){var n=d.dataset.c,m=d.dataset.m;d.className='opts';
+ d.dataset.o.split('|').forEach(function(o){var p=o.split('='),l=document.createElement('label'),i=document.createElement('input');
+  i.type=m?'checkbox':'radio';i.name=n;i.value=p[0];l.appendChild(i);l.appendChild(document.createTextNode(p[1]||p[0]));d.appendChild(l)})});
+function V(n){var e=f.elements[n];if(!e)return'';if(e instanceof RadioNodeList){var a=[].filter.call(e,function(x){return x.checked}).map(function(x){return x.value});return e[0].type==='checkbox'?a:(a[0]||'')}
+ if(e.type==='checkbox')return e.checked?[e.value]:[];if(e.type==='radio')return e.checked?e.value:'';return e.value.trim()}
+function paint(){f.querySelectorAll('.opts input').forEach(function(i){i.parentNode.classList.toggle('on',i.checked)});
+ var w=V('who');f.querySelectorAll('[data-who]').forEach(function(d){d.style.display=d.dataset.who===w?'block':'none'});
+ $('ryo').style.display=V('kettei')==='決定している'?'block':'none';
+ $('q40').style.display=V('nendai')==='40〜64歳'?'block':'none';
+ f.querySelectorAll('.other').forEach(function(i){var v=V(i.dataset.for);i.style.display=(v==='その他'||(v.indexOf&&v.indexOf('その他')>=0&&Array.isArray(v)))?'block':'none'})}
+f.addEventListener('change',function(e){ /* 「わからない」「まだ決まっていない」は単独で選ぶ */
+ var t=e.target;if(t.type==='checkbox'&&t.checked&&/^(わからない|まだ決まっていない)$/.test(t.value)){[].forEach.call(f.elements[t.name],function(x){if(x!==t)x.checked=false});if(t.name==='jikan_x'){sel={};drawGrid()}}
+ else if(t.type==='checkbox'&&t.checked){[].forEach.call(f.elements[t.name],function(x){if(/^(わからない|まだ決まっていない)$/.test(x.value))x.checked=false})}
+ paint()});
+/* 曜日×時間の表 */
+function mark(d,s){return U.kyotaku[s].charAt(d)}
+function drawGrid(){var h='<table class="g"><tr><th class="t"></th>'+U.days.map(function(d,i){return'<th data-col="'+i+'">'+d+'</th>'}).join('')+'</tr>';
+ U.slots.forEach(function(s){h+='<tr><th class="t" data-row="'+s+'">'+parseInt(s,10)+'〜'+(parseInt(s,10)+2)+'時</th>'+U.days.map(function(d,i){var m=mark(i,s),k=i+'-'+s;
+  return'<td><button type="button" data-k="'+k+'" aria-label="'+d+'曜 '+U.label(s)+' '+m+'" aria-pressed="'+(sel[k]?'true':'false')+'" class="'+(m==='◎'?'ok':m==='△'?'tri':'')+(sel[k]?' on':'')+'">'+m+'</button></td>'}).join('')+'</tr>'});
+ $('grid').innerHTML=h+'</table>'}
+$('grid').addEventListener('click',function(e){var t=e.target,ks=[];
+ if(t.dataset.k)ks=[t.dataset.k];else if(t.dataset.col)ks=U.slots.map(function(s){return t.dataset.col+'-'+s});else if(t.dataset.row)ks=U.days.map(function(d,i){return i+'-'+t.dataset.row});else return;
+ var all=ks.every(function(k){return sel[k]});ks.forEach(function(k){if(all)delete sel[k];else sel[k]=1});
+ [].forEach.call(f.elements['jikan_x'],function(x){if(x.value==='まだ決まっていない')x.checked=false});drawGrid();paint()});
+function jikanText(){var out=[];U.days.forEach(function(d,i){var run=null,p=[];U.slots.forEach(function(s){var h=parseInt(s,10);if(sel[i+'-'+s]){if(run&&run[1]===h)run[1]=h+2;else{run=[h,h+2];p.push(run)}}});
+  if(p.length)out.push(d+p.map(function(r){return r[0]+'-'+r[1]}).join(','))});
+ var x=V('jikan_x');if(x.indexOf('夜間も希望')>=0)out.push('夜間も希望');if(!out.length&&x.indexOf('まだ決まっていない')>=0)out.push('まだ決まっていない');return out.join('・')}
+function matchCount(){var c={'◎':0,'△':0,'×':0};Object.keys(sel).forEach(function(k){var p=k.split('-');c[mark(+p[0],p[1])]++});return c}
+/* 回答を集める */
+function A(){var a={};['who','zokugara','zokugara_o','soudan','keikaku','kettei','ryo_shintai','ryo_kaji','ryo_tsuin','ryo_juho','ryo_ido','shisetsu','shisetsu_o','shisetsu_mei','taiin','tachiba','tachiba_o','kamei','nendai','seibetsu','chiiki','kurashi','kurashi_o','shogai','shogai_o','jotai','techo','jukyu','kubun','tokutei','kaigo','komari','komari_o','jiki','helper','kaisu','nagasa','jiyu','website'].forEach(function(n){a[n]=V(n)});
+ if(a.nendai!=='40〜64歳')a.tokutei='';if(a.kettei!=='決定している')['ryo_shintai','ryo_kaji','ryo_tsuin','ryo_juho','ryo_ido'].forEach(function(n){a[n]=''});
+ a.jikan=jikanText();return a}
+function oth(v,o){return v==='その他'&&o?o:v}
+function othL(l,o){return l.map(function(x){return x==='その他'&&o?'その他（'+o+'）':x}).join('、')}
+/* 診断 */
+function shindan(a){var S=[],T=[],k=a.komari,sh=a.shogai,jo=a.jotai,has=function(x){return k.indexOf(x)>=0};
+ var shintai=['入浴','排せつ','食事','着替え・身支度','移乗・体位変換'].some(has),kaji=has('掃除・洗濯・調理・買い物'),tsuin=has('通院の付き添い');
+ var juudo=has('長時間の見守り')||has('夜間の支援')||has('医療的ケア'),kodomo=a.nendai==='18歳未満',kourei=a.nendai==='65歳以上';
+ var kn=parseInt((a.kubun.match(/\d/)||[0])[0],10),nyusho=a.kurashi==='施設に入所中',nyuin=a.kurashi==='入院中';
+ var me=jo.indexOf('目が見えにくく一人での外出が難しい')>=0||sh.indexOf('目が不自由')>=0,koudou=jo.indexOf('行動面でいつも見守りが要る')>=0,nishi=jo.indexOf('手足の二つ以上が不自由')>=0;
+ var R='るみなすで対応しています',K='区役所か相談支援事業所で確認してください',W='るみなすでは、いま新しい受け入れ枠がありません。ご希望はお聞かせください';
+ if(nyusho)S.push({o:1,t:'施設に入所している間',d:'自宅に来るヘルパーや移動支援は、原則として使えません。退所のあとの暮らしについては、ご相談いただけます。',n:'入所先の相談員、区役所へ'});
+ if(kourei||a.kaigo==='受けている'||a.tokutei==='はい')S.push({o:1,t:'介護保険のサービス',d:'65歳以上の方、介護保険の認定を受けている方、40〜64歳で特定の病気が原因の方は、原則として介護保険が先になります。介護保険に無いサービスや、足りない分は、障害福祉サービスを使える場合があります（区役所が個別に判断します）。',n:'ケアマネジャー、地域包括支援センター、区役所へ'});
+ if(!nyusho&&(shintai||kaji||tsuin)){var d='ヘルパーが自宅に来て、'+[shintai?'お風呂・トイレ・食事などの介助':'',kaji?'掃除・洗濯・料理などの家事':'',tsuin?'通院の付き添い':''].filter(Boolean).join('、')+'を手伝います。';
+  d+=kodomo?'お子さんも使えます（区分の認定はありません）。':(kn>=1?'':'障害支援区分1以上が条件です。');
+  if(kaji&&a.kurashi==='家族と同居')d+='家事の手伝いは、一人暮らしの方や、ご家族が病気・障がい・仕事などで家事が難しい場合が対象です。';
+  S.push({t:'居宅介護（ホームヘルプ）',d:d,n:R})}
+ if(juudo&&!nyusho){
+  if(kodomo)S.push({o:1,t:'長時間の支援（お子さんの場合）',d:'重度訪問介護は、原則18歳以上が対象です。お子さんは、居宅介護や短期入所などを組み合わせます。15歳以上は例外があります。',n:K});
+  else if(nyuin)S.push({o:1,t:'入院中の重度訪問介護',d:'入院前から重度訪問介護を使っていた、区分4以上の方に限られます。',n:'病院の相談員、区役所へ'});
+  else if(kn>=4&&(nishi||koudou))S.push({o:U.juho?0:1,t:'重度訪問介護',d:'重い障がいのある方に、長い時間そばにいて、介助と見守りをまとめて行います。',n:U.juho?R:W});
+  else if(kn>=1&&kn<=3)S.push({o:1,t:'重度訪問介護',d:'区分4以上が条件のため、いまの区分では使えません。居宅介護の時間を増やす方法などを相談できます。',n:K});
+  else S.push({o:U.juho?0:1,t:'重度訪問介護（使える可能性があります）',d:'長い時間そばにいて、介助と見守りをまとめて行うサービスです。区分4以上で、手足の二つ以上が不自由、または行動面で常に見守りが要る方が対象です。初めての方は、相談支援事業所の計画が必要です。',n:K+'。'+(U.juho?'るみなすにもご相談いただけます':W)})}
+ if(has('外出・余暇の付き添い')&&!nyusho){
+  if(me)S.push({o:1,t:'同行援護',d:'目の不自由な方の外出に付き添い、移動と情報の支援をします。区分の認定は要りません。外出の支援は、こちらが先になります。',n:'るみなすでは行っていません。区役所か、同行援護の事業所へ'});
+  else if(a.chiiki==='札幌市以外')S.push({o:1,t:'移動支援',d:'おでかけにヘルパーが付き添うサービスです。内容は市町村ごとに違います。',n:'お住まいの市町村の窓口へ'});
+  else{S.push({o:U.ido?0:1,t:'移動支援（札幌市）',d:'買い物や余暇などのおでかけに、ヘルパーが付き添います。手帳や難病の診断があり、外での移動に介助が要る方が対象です。通学・通勤・通所の送り迎えには使えません。'+(nyuin?'入院中は、日帰りの外出や外泊の行き帰りに限られます。':''),n:U.ido?R:W});
+   if(koudou)S.push({o:1,t:'行動援護',d:'行動面で常に見守りが要る方（区分3以上など）は、こちらが先になる場合があります。',n:K})}}
+ if(has('家族の負担を減らしたい'))S.push({o:1,t:'短期入所（ショートステイ）',d:'ご家族が休めるよう、施設に短い期間泊まるサービスです。区分1以上が条件です。',n:'相談支援事業所、区役所へ'});
+ if(has('日中に通う場所'))S.push({o:1,t:kodomo?'放課後等デイサービスなど':'生活介護など',d:kodomo?'お子さんが日中や放課後に通う場所があります。':'日中に通って、介護や活動をする場所があります。区分3以上（50歳以上は区分2以上）が条件です。',n:'相談支援事業所、区役所へ'});
+ if(sh.indexOf('わからない')>=0||a.techo==='持っていない'||a.techo==='わからない')S.push({o:1,t:'手帳がなくても',d:'難病の方は、手帳がなくても診断書などで使える場合があります。そのほかの場合は、区役所で確認が必要です。',n:'区役所の保健福祉課へ'});
+ if(!S.length)S.push({o:1,t:'まずはご相談ください',d:'お答えの内容だけでは判断できませんでした。お話を伺って、一緒に考えます。',n:'るみなす、または区役所へ'});
+ if(a.jukyu==='持っている')T.push('受給者証をお持ちなので、事業所と契約すればサービスを始められます。下の「るみなすに相談する」から送ってください。3営業日以内にお返事します。');
+ else if(a.jukyu==='申請中')T.push('申請中とのこと、決定が出るまでの間に、受け入れの準備を進められます。下の「るみなすに相談する」から送ってください。');
+ else{T.push('<b>1.</b> お住まいの区の区役所（保健福祉課）か、相談支援事業所に「障害福祉サービスを使いたい」と相談します。');T.push('<b>2.</b> 申請 → 聞き取りの調査 → '+(kodomo?'':'区分の認定 → ')+'計画の案を出す → 受給者証が届く、という順に進みます。2か月ほどかかることがあります。');T.push('<b>3.</b> 受給者証が届いたら、事業所と契約して利用を始めます。申請はご本人・ご家族が行います。るみなすは、書き方のお手伝いと情報のご案内をします（無料）。')}
+ if(a.chiiki==='札幌市以外')T.push('お住まいが札幌市以外の場合、るみなすでは対応できないことがあります。まずはご相談ください。');
+ if(has('医療的ケア'))T.push('たんの吸引などの医療的なケアは、対応できるヘルパーと医師の指示が必要です。くわしくは面談で伺います。');
+ return{S:S,T:T}}
+function matchHTML(a){var c=matchCount(),n=c['◎']+c['△']+c['×'],x=V('jikan_x');
+ if(!n)return'<div class="todo">'+(x.indexOf('夜間も希望')>=0?'夜間（22時〜朝6時）のご希望は、個別にご相談となります。':'希望の時間が決まっていないとのこと、空きの表を見ながら、一緒に考えます。')+'</div>';
+ var m=c['×']===0&&c['△']===0?'<b>ご希望の時間は、いま受け入れできる見込みです。</b>':c['◎']===0&&c['△']===0?'<b>ご希望の時間は、いま空きがありません。</b>ほかの曜日や時間もご検討いただけると、ご案内しやすくなります。':c['×']===0?'<b>ご希望の時間は、調整すれば受け入れできる見込みです。</b>':'<b>ご希望の時間の一部は、いま空きがありません。</b>';
+ var h='<div class="svc">'+m+'<br>選んだ '+n+' 枠のうち、◎ 受入可能 '+c['◎']+' 枠、△ 要相談 '+c['△']+' 枠、× 受入枠なし '+c['×']+' 枠<br><small>希望：'+a.jikan+'</small></div>';
+ if(x.indexOf('夜間も希望')>=0)h+='<div class="todo">夜間（22時〜朝6時）のご希望は、個別にご相談となります。</div>';
+ return h+'<small class="n">この照合は、居宅介護（ホームヘルプ）の空きとの比較です（'+U.date+'現在）。'+((!U.juho||!U.ido)?'重度訪問介護と移動支援は、いま新しい受け入れ枠がありません。':'')+'</small>'}
+/* 送る文面 */
+function chk(s){s=s.replace(/\s/g,'');var n=0;for(var i=0;i<s.length;i++)n=(n+s.charCodeAt(i))%97;return(n<10?'0':'')+n}
+function rows(a,r){var who=a.who;if(who==='ご家族'&&a.zokugara)who+='（'+oth(a.zokugara,a.zokugara_o)+'）';if(who==='その他')who+='（'+[a.tachiba==='その他'?'':a.tachiba,a.tachiba_o].filter(Boolean).join('／')+'）';
+ var ryo=[['身体',a.ryo_shintai],['家事',a.ryo_kaji],['通院',a.ryo_tsuin],['重訪',a.ryo_juho],['移動',a.ryo_ido]].filter(function(x){return x[1]}).map(function(x){return x[0]+x[1]}).join('・');
+ var c=matchCount(),n=c['◎']+c['△']+c['×'];
+ return[['記入者',who,1],['相談事業所',a.who==='担当相談員'?a.soudan:'',1],['計画',a.who==='担当相談員'?a.keikaku:'',1],['支給決定',a.who==='担当相談員'?a.kettei:'',1],['支給量',a.who==='担当相談員'?ryo:'',1],
+ ['関係施設',a.who==='関係施設'?[oth(a.shisetsu,a.shisetsu_o),a.shisetsu_mei].filter(Boolean).join(' '):'',1],['退院退所',a.who==='関係施設'?a.taiin:'',1],
+ ['仮名',a.kamei,2],['年代',a.nendai,2],['性別',a.seibetsu,2],['地域',a.chiiki,2],['暮らし',oth(a.kurashi,a.kurashi_o),2],
+ ['障がい',othL(a.shogai,a.shogai_o),3],['様子',a.jotai.join('、'),3],['特定疾病',a.tokutei,3],['手帳',a.techo,3],['受給者証',a.jukyu,3],['区分',a.kubun,3],['介護保険',a.kaigo,3],
+ ['困りごと',othL(a.komari,a.komari_o),4],['開始時期',a.jiki,4],['ヘルパー',a.helper,4],
+ ['希望日時',a.jikan,5],['回数',[a.kaisu,a.nagasa?'1回'+a.nagasa:''].filter(Boolean).join('・'),5],['空き照合',n?'◎'+c['◎']+' △'+c['△']+' ×'+c['×']:'',0],['自由記入',a.jiyu.replace(/\n/g,' ／ '),5],
+ ['診断',r?r.S.map(function(s){return s.t}).join('、'):'',0]].filter(function(x){return x[1]})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+/* 画面の切り替えと入力の確認 */
+var cur=0;
+function check(n){var a=A(),m=[];
+ if(n===1){if(!a.who)m.push('記入している方');if(a.who==='担当相談員'&&!a.soudan)m.push('相談支援事業所のお名前')}
+ if(n===2){if(!a.kamei)m.push('仮名');if(!a.nendai)m.push('年代');if(!a.chiiki)m.push('お住まいの地域')}
+ if(n===4){if(!a.komari.length)m.push('困っていること')}
+ if(n===5){if(!a.jikan)m.push('希望する曜日・時間帯（決まっていなければ「まだ決まっていない」）')}
+ var e=$('s'+n).querySelector('.err');if(e){e.textContent=m.length?'次の項目を選んでください：'+m.join('、'):'';e.style.display=m.length?'block':'none'}return!m.length}
+function go(n){if(n>cur&&cur>=1&&cur<=5&&!check(cur))return;if(cur===0&&n===1&&!t0)t0=Date.now();
+ if(n===6||n===7){var a=A(),r=shindan(a);
+  $('match').innerHTML=matchHTML(a);$('svcs').innerHTML=r.S.map(function(s){return'<div class="svc'+(s.o?' o':'')+'"><b>'+s.t+'</b><br>'+s.d+'<br><small>→ '+s.n+'</small></div>'}).join('');
+  $('todos').innerHTML=r.T.map(function(t){return'<div class="todo">'+t+'</div>'}).join('');
+  $('conf').innerHTML=rows(a,null).filter(function(x){return x[2]}).map(function(x){return'<tr><th>'+x[0]+'</th><td>'+esc(x[1])+'</td><td style="width:3.6em"><button type="button" class="ghost mini" data-go="'+x[2]+'">直す</button></td></tr>'}).join('');
+  $('ryokaiw').style.display=a.who!=='ご本人'?'block':'none'}
+ cur=n;document.querySelectorAll('.step').forEach(function(s){s.classList.toggle('show',s.id==='s'+n)});
+ $('bar').style.width=Math.min(100,n/8*100)+'%';$('barn').textContent=n>=1&&n<=5?n+' / 5':'';window.scrollTo(0,0)}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)});
+$('omakase').onclick=function(){var L=['そら','ひかり','あおい','つばさ','のぞみ','はる','なぎ','ゆう','みらい','こはる'];f.elements['kamei'].value=L[Math.floor(Math.random()*L.length)]};
+$('send').onclick=function(){var a=A(),e=$('err7'),m=[];
+ if(a.who!=='ご本人'&&!$('ryokai').checked)m.push('ご本人・ご家族の了解');if(!$('doui').checked)m.push('同意');
+ if(m.length){e.textContent='次のチェックを入れてください：'+m.join('、');e.style.display='block';return}
+ if(a.website||Date.now()-t0<20000){e.textContent='入力が早すぎるため、送信を止めました。内容をもう一度お確かめください。';e.style.display='block';t0=Date.now()-20000;return}
+ e.style.display='none';var r=shindan(a);
+ var body=rows(a,r).map(function(x){return x[0]+'：'+x[1]}).join('\n')+'\n同意：あり'+(a.who!=='ご本人'?'（ご本人・ご家族の了解あり）':'');
+ var d=new Date(),C='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',no='S'+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)+'-';for(var i=0;i<4;i++)no+=C.charAt(Math.floor(Math.random()*C.length));
+ no+='-'+chk(no+body);TXT='【ご利用診断】'+no+'\n'+body;LINEURL='https://line.me/R/oaMessage/%40399mlibt/?'+encodeURIComponent(TXT);
+ $('uno').textContent=no;$('out').textContent=TXT;$('svcs2').innerHTML=$('svcs').innerHTML;$('todos2').innerHTML=$('todos').innerHTML;
+ go(8);window.open(LINEURL,'_blank','noopener')};
+$('again').onclick=function(){window.open(LINEURL,'_blank','noopener')};
+$('copy').onclick=function(){var ok=function(){$('copied').textContent='コピーしました。公式LINEを開いて貼り付けてください。'},ng=function(){$('copied').textContent='コピーできませんでした。下の文字を長押しして選んでください。'};
+ if(navigator.clipboard)navigator.clipboard.writeText(TXT).then(ok,ng);else ng()};
+$('gdate').textContent=U.date;drawGrid();paint();go(0);
+})();
+</script></body></html>
