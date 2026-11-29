@@ -110,8 +110,8 @@ pre{white-space:pre-wrap;word-break:break-all;background:#f7f7f7;border:1px dash
 <p>るみなすは、本サービスの内容が正確であるよう努めますが、制度の変更などにより、実際と異なる場合があります。本サービスの利用によって生じた損害について、るみなすは、故意または重い過失がある場合を除き、責任を負いません。</p>
 <h4>14. 変更と中止</h4>
 <p>るみなすは、本サービスの内容やこの規約を変えること、本サービスを止めることがあります。変えたときは、このページでお知らせします。</p>
-<h4>15. 適用される法律</h4>
-<p>この規約には、日本の法律が適用されます。</p>
+<h4>15. 適用される法律と裁判所</h4>
+<p>この規約には、日本の法律が適用されます。本サービスに関して争いが生じたときは、札幌地方裁判所を第一審の専属的な合意管轄裁判所とします。</p>
 <h4>お問い合わせ窓口</h4>
 <p>株式会社てつや　指定障がい福祉事業所 るみなす<br>〒004-0805 北海道札幌市清田区里塚緑ヶ丘5丁目2番20号-105<br>電話 011-887-7166（平日 9:00〜17:00）　メール nco.luminous.tetuya@gmail.com<br>個人情報の取扱いの担当：管理者</p>
 <p>制定：令和8年11月29日</p>
@@ -216,7 +216,7 @@ pre{white-space:pre-wrap;word-break:break-all;background:#f7f7f7;border:1px dash
 <input type="email" id="mailaddr" maxlength="100" placeholder="example@email.com" autocomplete="email" inputmode="email">
 <button type="button" class="ghost" id="sendmail" style="width:100%;margin-top:10px">フォームで送る</button>
 <p class="err" id="err7b"></p>
-<small class="n">ホームページのお問い合わせと同じ送信サービス（FormSubmit）を通って、るみなすのメールに届きます。入力したアドレスに、<b>内容の控えが自動で届きます。</b>届かないときは、アドレスの間違いか、迷惑メールの設定をお確かめください。</small>
+<small class="n">ホームページのお問い合わせと同じ送信サービス（FormSubmit）を通って、るみなすのメールに届きます。入力したアドレスに、<b>送った内容の写しが届きます</b>（差出人は FormSubmit で、英語の見出しが付きます）。届かないときは、アドレスの間違いか、迷惑メールの設定をお確かめください。</small>
 <small class="n">お電話でも承ります。011-887-7166（平日 9:00〜17:00）。「ご利用診断をしました」とお伝えください。</small></div>
 <div class="card noprint"><h2>ほかの機関に相談する</h2>
 <p style="margin:0 0 6px">区役所、相談支援事業所、ケアマネジャーなどに相談するときに、上で確かめた内容をそのまま渡せます。この方法では、るみなすには送られません。</p>
@@ -255,7 +255,7 @@ pre{white-space:pre-wrap;word-break:break-all;background:#f7f7f7;border:1px dash
 <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <input type="hidden" name="_captcha" value="false">
 <input type="hidden" name="_template" value="table">
-<input type="hidden" name="_autoresponse" value="ご利用診断を受け付けました。内容を確認し、3営業日以内にこのメールアドレスへお返事します。下は、お送りいただいた内容の控えです。お急ぎの方はお電話ください（011-887-7166・平日 9:00〜17:00）。指定障がい福祉事業所 るみなす">
+<input type="hidden" name="_cc" value="">
 <input type="hidden" name="_next" value="https://nco-luminous.github.io/luminous-welfare/shindan.html?sent=1">
 </form>
 <script src="ukeire.js"></script>
@@ -389,7 +389,8 @@ function doSend(MODE){var a=A(),m=[];$('err7').style.display='none';$('err7b').s
  var d=new Date(),C='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',no='S'+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)+'-';for(var i=0;i<4;i++)no+=C.charAt(Math.floor(Math.random()*C.length));
  no+='-'+chk(no+body);TXT='【ご利用診断】'+no+'\n'+body;LINEURL='https://line.me/R/oaMessage/%40399mlibt/?'+encodeURIComponent(TXT);
  $('uno').textContent=no;$('out').textContent=TXT;$('svcs2').innerHTML=$('svcs').innerHTML;$('todos2').innerHTML=$('todos').innerHTML;
- if(MODE==='mail'){var mf=$('mf');mf.elements['email'].value=$('mailaddr').value.trim();mf.elements['message'].value=body;   /* 受付番号の行は件名だけに入れる（本文の先頭にあると、送信サービスの迷惑判定で捨てられる。R8.11.29 確認） */
+ if(MODE==='mail'){var mf=$('mf');mf.elements['email'].value=$('mailaddr').value.trim();mf.elements['_cc'].value=$('mailaddr').value.trim();   /* 控えは CC で送る（自動返信は、画像認証を切ったフォームでは働かない仕様） */
+  mf.elements['message'].value=body;   /* 受付番号の行は件名だけに入れる（本文の先頭にあると、送信サービスの迷惑判定で捨てられる。R8.11.29 確認） */
   mf.elements['name'].value=a.kamei+'（仮名）';mf.elements['_subject'].value='【ご利用診断】'+no;
   try{sessionStorage.setItem('shindan_sent',JSON.stringify({no:no,txt:TXT,svcs:$('svcs').innerHTML,todos:$('todos').innerHTML}))}catch(x){}
   mf.submit();return}
@@ -429,7 +430,7 @@ $('copy').onclick=function(){var ok=function(){$('copied').textContent=COPYMSG},
 $('gdate').textContent=U.date;drawGrid();paint();go(0);
 if(/[?&]sent=1/.test(location.search)){var sv=null;try{sv=JSON.parse(sessionStorage.getItem('shindan_sent')||'null');sessionStorage.removeItem('shindan_sent')}catch(x){}
  try{history.replaceState(null,'',location.pathname)}catch(x){}
- go(8);$('s8msg').innerHTML='<b>送信しました。</b>入力したメールアドレスに、控えが自動で届きます。<b>3営業日以内</b>に、そのアドレスへお返事します。控えが届かないときは、お電話ください（011-887-7166）。';
+ go(8);$('s8msg').innerHTML='<b>送信しました。</b>入力したメールアドレスに、送った内容の写しが届きます（差出人は FormSubmit）。<b>3営業日以内</b>に、そのアドレスへお返事します。控えが届かないときは、お電話ください（011-887-7166）。';
  $('again').style.display='none';$('pcnote').style.display='none';$('s8sub').textContent='';$('copy').style.display='none';
  if(sv){TXT=sv.txt;$('uno').textContent=sv.no;$('out').textContent=sv.txt;$('svcs2').innerHTML=sv.svcs;$('todos2').innerHTML=sv.todos}else{$('uno').textContent='（控えのメールをご覧ください）';$('out').textContent=''}}
 })();
