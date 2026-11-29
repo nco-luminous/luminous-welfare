@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action https://formsubmit.co; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ご利用診断｜指定障がい福祉事業所るみなす（札幌市清田区）</title>
@@ -162,8 +162,10 @@ pre{white-space:pre-wrap;word-break:break-all;background:#f7f7f7;border:1px dash
 <small class="n">LINEで送ると、<b>LINEの表示名とアイコンが、るみなすの担当者に見えます。</b>お名前を知られたくない場合は、お電話でご相談ください。</small>
 <small class="n">ご家族や職場などと共用の端末をお使いの場合は、送信のあと、この画面を閉じてください。</small>
 <p style="margin:16px 0 6px;font-weight:700">LINEを使わない方</p>
-<button type="button" class="ghost" id="sendmail" style="width:100%">メールで送る（メールの画面が開きます）</button>
-<small class="n">お使いのメールから、るみなす（nco.luminous.tetuya@gmail.com）へ直接届きます。お返事は、そのメールへの返信でお送りします。</small>
+<span class="q" style="margin-top:4px">お返事を受け取るメールアドレス<span class="req">フォームで送る方は必須</span></span>
+<input type="email" id="mailaddr" maxlength="100" placeholder="example@email.com" autocomplete="email" inputmode="email">
+<button type="button" class="ghost" id="sendmail" style="width:100%;margin-top:10px">フォームで送る</button>
+<small class="n">ホームページのお問い合わせと同じ送信サービス（FormSubmit）を通って、るみなすのメールに届きます。入力したアドレスに、<b>内容の控えが自動で届きます。</b>届かないときは、アドレスの間違いか、迷惑メールの設定をお確かめください。</small>
 <small class="n">お電話でも承ります。011-887-7166（平日 9:00〜17:00）。「ご利用診断をしました」とお伝えください。</small></div>
 <div class="nav"><button type="button" class="ghost" data-go="6">戻る</button><span></span></div></section>
 
@@ -179,6 +181,15 @@ pre{white-space:pre-wrap;word-break:break-all;background:#f7f7f7;border:1px dash
 <div class="card"><h2>診断の結果（控え）</h2><div id="svcs2"></div><div id="todos2"></div></div>
 <div class="nav noprint"><a href="service.html"><button type="button" class="ghost">サービス案内へ戻る</button></a><span></span></div></section>
 </div>
+<form id="mf" action="https://formsubmit.co/d05f1bceb3a2fd2856a998035365f3df" method="POST" style="display:none">
+<input type="email" name="email"><textarea name="内容"></textarea>
+<input type="hidden" name="_subject" value="【ご利用診断】">
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_template" value="box">
+<input type="hidden" name="_autoresponse" value="ご利用診断を受け付けました。内容を確認し、3営業日以内にこのメールアドレスへお返事します。下は、お送りいただいた内容の控えです。お急ぎの方はお電話ください（011-887-7166・平日 9:00〜17:00）。指定障がい福祉事業所 るみなす">
+<input type="hidden" name="_next" value="https://nco-luminous.github.io/luminous-welfare/shindan.html?sent=1">
+</form>
 <script src="ukeire.js"></script>
 <script>
 (function(){
@@ -298,19 +309,20 @@ $('omakase').onclick=function(){var L=['そら','ひかり','あおい','つば�
 function doSend(MODE){var a=A(),e=$('err7'),m=[];
  if(a.who!=='ご本人'&&!$('ryokai').checked)m.push('ご本人・ご家族の了解');if(!$('doui').checked)m.push('同意');
  if(m.length){e.textContent='次のチェックを入れてください：'+m.join('、');e.style.display='block';return}
+ if(MODE==='mail'&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('mailaddr').value.trim())){e.textContent='お返事を受け取るメールアドレスを、正しく入れてください。';e.style.display='block';return}
  if(a.website||Date.now()-t0<20000){e.textContent='入力が早すぎるため、送信を止めました。内容をもう一度お確かめください。';e.style.display='block';t0=Date.now()-20000;return}
  e.style.display='none';var r=shindan(a);
  var body=rows(a,r).map(function(x){return x[0]+'：'+x[1]}).join('\n')+'\n同意：あり'+(a.who!=='ご本人'?'（ご本人・ご家族の了解あり）':'');
  var d=new Date(),C='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',no='S'+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)+'-';for(var i=0;i<4;i++)no+=C.charAt(Math.floor(Math.random()*C.length));
  no+='-'+chk(no+body);TXT='【ご利用診断】'+no+'\n'+body;LINEURL='https://line.me/R/oaMessage/%40399mlibt/?'+encodeURIComponent(TXT);
  $('uno').textContent=no;$('out').textContent=TXT;$('svcs2').innerHTML=$('svcs').innerHTML;$('todos2').innerHTML=$('todos').innerHTML;
- MAILURL='mailto:'+MAILTO+'?subject='+encodeURIComponent('【ご利用診断】'+no)+'&body='+encodeURIComponent(TXT+'\n\n（お返事は、このメールへの返信でお送りします）');
+ if(MODE==='mail'){var mf=$('mf');mf.elements['email'].value=$('mailaddr').value.trim();mf.elements['内容'].value=TXT;mf.elements['_subject'].value='【ご利用診断】'+no;
+  try{sessionStorage.setItem('shindan_sent',JSON.stringify({no:no,txt:TXT,svcs:$('svcs').innerHTML,todos:$('todos').innerHTML}))}catch(x){}
+  mf.submit();return}
  go(8);
- if(MODE==='mail'){$('s8msg').innerHTML='メールの送信ボタンを押すと、受付になります。<b>3営業日以内</b>に、そのメールへの返信でお返事します。';$('pcnote').style.display='none';$('again').textContent='メールをもう一度開く';$('again').onclick=function(){location.href=MAILURL};
-  $('s8sub').innerHTML='メールの画面が開かないときは、下の内容をコピーして、<b>'+MAILTO+'</b> あてに送ってください。';COPYMSG='コピーしました。メールの本文に貼り付けて、'+MAILTO+' あてに送ってください。';location.href=MAILURL}
- else{$('s8msg').innerHTML='LINEで送信ボタンを押すと、受付になります。<b>3営業日以内</b>に、同じトークへお返事します。送った内容は、LINEのトークにも残ります。';$('again').textContent='LINEをもう一度開く';$('again').onclick=function(){window.open(MOBILE?LINEURL:'https://line.me/R/ti/p/%40399mlibt','_blank','noopener')};
+ {$('s8msg').innerHTML='LINEで送信ボタンを押すと、受付になります。<b>3営業日以内</b>に、同じトークへお返事します。送った内容は、LINEのトークにも残ります。';$('again').textContent='LINEをもう一度開く';$('again').onclick=function(){window.open(MOBILE?LINEURL:'https://line.me/R/ti/p/%40399mlibt','_blank','noopener')};
   $('s8sub').textContent='LINEが開かないときは、下の内容をコピーして、公式LINE（@399mlibt）に貼り付けて送ってください。';COPYMSG='コピーしました。公式LINEを開いて貼り付けてください。';openLine()}}
-var MAILTO='nco.luminous.tetuya@gmail.com',MAILURL='',COPYMSG='';
+var COPYMSG='';
 $('send').onclick=function(){doSend('line')};$('sendmail').onclick=function(){doSend('mail')};
 /* スマホはLINEアプリが内容入りで開く。パソコンは、内容がブラウザの履歴に残らないよう、コピーして貼る方式にする */
 var MOBILE=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
@@ -318,5 +330,10 @@ function openLine(){if(MOBILE)window.open(LINEURL,'_blank','noopener');else{$('p
 $('copy').onclick=function(){var ok=function(){$('copied').textContent=COPYMSG},ng=function(){$('copied').textContent='コピーできませんでした。下の文字を長押しして選んでください。'};
  if(navigator.clipboard)navigator.clipboard.writeText(TXT).then(ok,ng);else ng()};
 $('gdate').textContent=U.date;drawGrid();paint();go(0);
+if(/[?&]sent=1/.test(location.search)){var sv=null;try{sv=JSON.parse(sessionStorage.getItem('shindan_sent')||'null');sessionStorage.removeItem('shindan_sent')}catch(x){}
+ try{history.replaceState(null,'',location.pathname)}catch(x){}
+ go(8);$('s8msg').innerHTML='<b>送信しました。</b>入力したメールアドレスに、控えが自動で届きます。<b>3営業日以内</b>に、そのアドレスへお返事します。控えが届かないときは、お電話ください（011-887-7166）。';
+ $('again').style.display='none';$('pcnote').style.display='none';$('s8sub').textContent='';$('copy').style.display='none';
+ if(sv){TXT=sv.txt;$('uno').textContent=sv.no;$('out').textContent=sv.txt;$('svcs2').innerHTML=sv.svcs;$('todos2').innerHTML=sv.todos}else{$('uno').textContent='（控えのメールをご覧ください）';$('out').textContent=''}}
 })();
 </script></body></html>
