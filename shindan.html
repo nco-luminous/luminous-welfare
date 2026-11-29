@@ -57,7 +57,8 @@ table.c th{width:7.5em;color:var(--pd);white-space:nowrap}
 pre{white-space:pre-wrap;word-break:break-all;background:#f7f7f7;border:1px dashed #9bb;border-radius:10px;padding:12px;font-size:.86rem;font-family:inherit;margin:8px 0}
 .no{font-size:1.4rem;font-weight:900;color:var(--pd);letter-spacing:.06em}
 .hp{position:absolute;left:-9999px}
-@media print{.noprint,.nav,header a{display:none!important}body{background:#fff}}
+#printbox{display:none}
+@media print{.noprint,.nav,header a{display:none!important}body{background:#fff}body.po .wrap>*{display:none!important}body.po .wrap>#printbox{display:block!important}}
 </style></head><body><div class="wrap">
 <header><a href="service.html">← るみなす サービス案内へ戻る</a><h1>ご利用診断</h1>
 <div>質問をタップで選ぶだけで、使えそうなサービスと、希望の時間の空きが分かります。3分ほどです。</div></header>
@@ -150,27 +151,13 @@ pre{white-space:pre-wrap;word-break:break-all;background:#f7f7f7;border:1px dash
 <div class="card"><h2>使えそうなサービス</h2><div id="svcs"></div>
 <small class="n">※この結果は目安です。使えるかどうかと時間数は、札幌市（区役所）が決めます。申請から決定まで、2か月ほどかかることがあります。</small></div>
 <div class="card"><h2>次にすること</h2><div id="todos"></div></div>
-<div class="nav noprint"><button type="button" class="ghost" data-go="5">戻る</button><button type="button" data-go="7">るみなすに相談する</button></div>
-<small class="n noprint">相談せずに、このまま閉じてもかまいません。</small>
-<div class="card noprint"><h2>ほかの機関に相談する</h2>
-<p style="margin:0 0 6px">区役所、相談支援事業所、ケアマネジャーなどに相談するときに、いま答えた内容をそのまま渡せます。るみなすには送られません。</p>
-<span class="q" style="margin-top:4px">相談する先</span>
-<div class="opts" id="osaki"></div>
-<span class="q">相談先のメールアドレス<span class="hint">　メールで送る場合だけ</span></span>
-<input type="email" id="oaddr" maxlength="100" placeholder="example@email.com" inputmode="email" autocomplete="off">
-<button type="button" id="omail" style="width:100%;margin-top:10px">この内容をメールで送る</button>
-<small class="n">お使いのメールの画面が、宛先と内容が入った状態で開きます。送信ボタンを押すと、相談先に届きます。</small>
-<p class="err" id="oerr"></p>
-<p style="margin:16px 0 6px;font-weight:700">LINEやメールに添付して渡す</p>
-<button type="button" class="ghost" id="oshare" style="width:100%;display:none">ファイルを共有する（LINE・メールなど）</button>
-<button type="button" class="ghost" id="ofile" style="width:100%;margin-top:8px">添付用のファイルを受け取る</button>
-<button type="button" class="ghost" onclick="window.print()" style="width:100%;margin-top:8px">印刷する・PDFで保存する</button>
-<small class="n" id="omsg">ファイルには、答えた内容と診断の結果が入ります。お名前は仮名のままです。</small></div></section>
+<div class="nav noprint"><button type="button" class="ghost" data-go="5">戻る</button><button type="button" data-go="7">内容を確認して相談する</button></div>
+<small class="n noprint">相談せずに、このまま閉じてもかまいません。</small></section>
 
 <section class="step" id="s7">
-<div class="card"><h2>内容の確認</h2><p style="margin:0 0 6px">この内容で送ります。直すときは、右の「直す」を押してください。</p>
+<div class="card"><h2>内容の確認</h2><p style="margin:0 0 6px">相談する前に、内容を確かめてください。直すときは、右の「直す」を押してください。確かめたら、下の「るみなすに相談する」か「ほかの機関に相談する」へ進みます。</p>
 <table class="c" id="conf"></table></div>
-<div class="card">
+<div class="card"><h2>るみなすに相談する</h2>
 <label class="q" style="font-weight:400;display:none" id="ryokaiw"><input type="checkbox" id="ryokai"> ご本人、またはご家族の了解を得ています<span class="req">必須</span></label>
 <label class="q" style="font-weight:400"><input type="checkbox" id="doui"> 「はじめに」の内容を読み、相談への対応と受け入れの検討のために使うことに同意します<span class="req">必須</span></label>
 <p class="err" id="err7"></p>
@@ -185,6 +172,22 @@ pre{white-space:pre-wrap;word-break:break-all;background:#f7f7f7;border:1px dash
 <p class="err" id="err7b"></p>
 <small class="n">ホームページのお問い合わせと同じ送信サービス（FormSubmit）を通って、るみなすのメールに届きます。入力したアドレスに、<b>内容の控えが自動で届きます。</b>届かないときは、アドレスの間違いか、迷惑メールの設定をお確かめください。</small>
 <small class="n">お電話でも承ります。011-887-7166（平日 9:00〜17:00）。「ご利用診断をしました」とお伝えください。</small></div>
+<div class="card noprint"><h2>ほかの機関に相談する</h2>
+<p style="margin:0 0 6px">区役所、相談支援事業所、ケアマネジャーなどに相談するときに、上で確かめた内容をそのまま渡せます。この方法では、るみなすには送られません。</p>
+<span class="q" style="margin-top:4px">相談する先</span>
+<div class="opts" id="osaki"></div>
+<span class="q">相談先のメールアドレス<span class="hint">　メールで送る場合だけ</span></span>
+<input type="email" id="oaddr" maxlength="100" placeholder="example@email.com" inputmode="email" autocomplete="off">
+<button type="button" id="omail" style="width:100%;margin-top:10px">この内容をメールで送る</button>
+<small class="n">お使いのメールの画面が、宛先と内容が入った状態で開きます。送信ボタンを押すと、相談先に届きます。</small>
+<p class="err" id="oerr"></p>
+<p style="margin:16px 0 6px;font-weight:700">LINEやメールに添付して渡す・印刷する</p>
+<button type="button" class="ghost" id="oshare" style="width:100%;display:none">ファイルを共有する（LINE・メールなど）</button>
+<button type="button" class="ghost" id="ofile" style="width:100%;margin-top:8px">添付用のファイルを保存する</button>
+<button type="button" class="ghost" id="oprint" style="width:100%;margin-top:8px">印刷する・PDFで保存する</button>
+<button type="button" class="ghost" id="ocopy" style="width:100%;margin-top:8px">内容をコピーする</button>
+<small class="n" id="omsg">お渡しする内容は下のとおりです。お名前は仮名のままです。</small>
+<pre id="opre"></pre></div>
 <div class="nav"><button type="button" class="ghost" data-go="6">戻る</button><span></span></div></section>
 
 <section class="step" id="s8">
@@ -199,6 +202,7 @@ pre{white-space:pre-wrap;word-break:break-all;background:#f7f7f7;border:1px dash
 <div class="card"><h2>診断の結果（控え）</h2><div id="svcs2"></div><div id="todos2"></div></div>
 <div class="nav noprint"><a href="service.html"><button type="button" class="ghost">サービス案内へ戻る</button></a><span></span></div></section>
 </div>
+<div id="printbox"><h2 style="border:0;padding:0">障がい福祉サービスのご相談</h2><pre id="printpre" style="border:0;background:#fff;font-size:11pt"></pre></div>
 <form id="mf" action="https://formsubmit.co/d05f1bceb3a2fd2856a998035365f3df" method="POST" style="display:none">
 <input type="email" name="email"><textarea name="内容"></textarea>
 <input type="hidden" name="_subject" value="【ご利用診断】">
@@ -362,7 +366,16 @@ $('copy').onclick=function(){var ok=function(){$('copied').textContent=COPYMSG},
  function ofile(){var d=new Date(),n='ご相談用_ご利用診断の結果_'+d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)+'.txt';return new File(['\ufeff'+otxt()],n,{type:'text/plain'})}
  $('omail').onclick=function(){var v=$('oaddr').value.trim(),e=$('oerr');if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){e.textContent='相談先のメールアドレスを、正しく入れてください。';e.style.display='block';return}e.style.display='none';
   location.href='mailto:'+encodeURIComponent(v)+'?subject='+encodeURIComponent('障がい福祉サービスのご相談')+'&body='+encodeURIComponent(otxt())};
- $('ofile').onclick=function(){var f=ofile(),u=URL.createObjectURL(f),l=document.createElement('a');l.href=u;l.download=f.name;document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},3000);$('omsg').textContent='ファイルを保存しました。LINEやメールの「ファイルを添付」から選んでください。'};
+ var INAPP=/Line\/|FBAN|FBAV|Instagram/i.test(navigator.userAgent);            /* LINEなどのアプリ内ブラウザは、保存と印刷ができない */
+ function refresh(){$('opre').textContent=otxt()}
+ document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b&&b.dataset.go==='7')setTimeout(refresh,0)});
+ box.addEventListener('click',function(){setTimeout(refresh,0)});
+ function copy(msg){var t=otxt(),ok=function(){$('omsg').textContent=msg},ng=function(){$('omsg').textContent='コピーできませんでした。下の文字を長押しして選んでください。'};if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,ng);else ng()}
+ $('ocopy').onclick=function(){copy('コピーしました。LINEやメールに貼り付けてください。')};
+ $('ofile').onclick=function(){if(INAPP){copy('このアプリの中の画面では、ファイルを保存できません。内容をコピーしました。LINEやメールに貼り付けてください。右上のメニューから Safari や Chrome で開くと、保存と印刷ができます。');return}
+  var f=ofile(),u=URL.createObjectURL(f),l=document.createElement('a');l.href=u;l.download=f.name;l.style.display='none';document.body.appendChild(l);l.click();setTimeout(function(){l.remove();URL.revokeObjectURL(u)},4000);$('omsg').textContent='ファイルを保存しました（'+f.name+'）。LINEやメールの「ファイルを添付」から選んでください。保存されないときは「内容をコピーする」をお使いください。'};
+ $('oprint').onclick=function(){if(INAPP){copy('このアプリの中の画面では、印刷できません。内容をコピーしました。右上のメニューから Safari や Chrome で開くと、印刷できます。');return}
+  $('printpre').textContent=otxt();document.body.classList.add('po');var done=function(){document.body.classList.remove('po');window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);window.print();setTimeout(done,60000)};
  try{if(navigator.canShare&&navigator.canShare({files:[new File(['x'],'x.txt',{type:'text/plain'})]})){$('oshare').style.display='block';$('oshare').onclick=function(){var f=ofile();navigator.share({files:[f],title:'障がい福祉サービスのご相談'}).catch(function(){})}}}catch(x){}
 })();
 $('gdate').textContent=U.date;drawGrid();paint();go(0);
