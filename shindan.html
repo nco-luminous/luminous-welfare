@@ -27,7 +27,7 @@ h2{font-size:1.15rem;margin:0 0 8px;color:var(--pd);border-left:6px solid var(--
 .opts input{position:absolute;opacity:0;pointer-events:none}
 .opts label.on{background:var(--pl);border-color:var(--p);font-weight:700;color:var(--pd)}
 .opts label:focus-within{outline:3px solid #b9dccb}
-input[type=text],textarea{width:100%;padding:10px;border:1px solid #b9d5c9;border-radius:10px;font-size:1rem;font-family:inherit;margin-top:8px}
+input[type=text],input[type=email],textarea{width:100%;padding:10px;border:1px solid #b9d5c9;border-radius:10px;font-size:1rem;font-family:inherit;margin-top:8px}
 textarea{min-height:72px}
 .sub{display:none;background:#f3f9f6;border-radius:12px;padding:6px 14px 14px;margin-top:10px}
 .other{display:none}
@@ -64,7 +64,6 @@ pre{white-space:pre-wrap;word-break:break-all;background:#f7f7f7;border:1px dash
 <div class="bar noprint"><i id="bar"></i></div><div class="barn noprint" id="barn"></div>
 
 <form id="f" onsubmit="return false" autocomplete="off">
-<input class="hp" type="text" name="website" tabindex="-1" aria-hidden="true">
 
 <section class="step show" id="s0"><div class="card"><h2>はじめに</h2>
 <p style="margin:0">・お名前は<b>仮名（ニックネーム）</b>です。住所や電話番号は聞きません。<br>
@@ -165,6 +164,7 @@ pre{white-space:pre-wrap;word-break:break-all;background:#f7f7f7;border:1px dash
 <span class="q" style="margin-top:4px">お返事を受け取るメールアドレス<span class="req">フォームで送る方は必須</span></span>
 <input type="email" id="mailaddr" maxlength="100" placeholder="example@email.com" autocomplete="email" inputmode="email">
 <button type="button" class="ghost" id="sendmail" style="width:100%;margin-top:10px">フォームで送る</button>
+<p class="err" id="err7b"></p>
 <small class="n">ホームページのお問い合わせと同じ送信サービス（FormSubmit）を通って、るみなすのメールに届きます。入力したアドレスに、<b>内容の控えが自動で届きます。</b>届かないときは、アドレスの間違いか、迷惑メールの設定をお確かめください。</small>
 <small class="n">お電話でも承ります。011-887-7166（平日 9:00〜17:00）。「ご利用診断をしました」とお伝えください。</small></div>
 <div class="nav"><button type="button" class="ghost" data-go="6">戻る</button><span></span></div></section>
@@ -306,11 +306,12 @@ function go(n){if(n>cur&&cur>=1&&cur<=5&&!check(cur))return;if(cur===0&&n===1&&!
  $('bar').style.width=Math.min(100,n/8*100)+'%';$('barn').textContent=n>=1&&n<=5?n+' / 5':'';window.scrollTo(0,0)}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)});
 $('omakase').onclick=function(){var L=['そら','ひかり','あおい','つばさ','のぞみ','はる','なぎ','ゆう','みらい','こはる'];f.elements['kamei'].value=L[Math.floor(Math.random()*L.length)]};
-function doSend(MODE){var a=A(),e=$('err7'),m=[];
- if(a.who!=='ご本人'&&!$('ryokai').checked)m.push('ご本人・ご家族の了解');if(!$('doui').checked)m.push('同意');
- if(m.length){e.textContent='次のチェックを入れてください：'+m.join('、');e.style.display='block';return}
- if(MODE==='mail'&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('mailaddr').value.trim())){e.textContent='お返事を受け取るメールアドレスを、正しく入れてください。';e.style.display='block';return}
- if(a.website||Date.now()-t0<20000){e.textContent='入力が早すぎるため、送信を止めました。内容をもう一度お確かめください。';e.style.display='block';t0=Date.now()-20000;return}
+function doSend(MODE){var a=A(),m=[];$('err7').style.display='none';$('err7b').style.display='none';
+ var e=MODE==='mail'?$('err7b'):$('err7');var show=function(t){e.textContent=t;e.style.display='block';try{e.scrollIntoView({block:'center',behavior:'smooth'})}catch(x){}};
+ if(a.who!=='ご本人'&&!$('ryokai').checked)m.push('「ご本人、またはご家族の了解を得ています」');if(!$('doui').checked)m.push('「同意します」');
+ if(m.length){show('上のチェック欄にチェックを入れてから、もう一度押してください：'+m.join('、'));return}
+ if(MODE==='mail'&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('mailaddr').value.trim())){show('お返事を受け取るメールアドレスを、正しく入れてください。');return}
+ if(Date.now()-t0<20000){show('内容をお確かめのうえ、もう一度押してください。');t0=Date.now()-20000;return}
  e.style.display='none';var r=shindan(a);
  var body=rows(a,r).map(function(x){return x[0]+'：'+x[1]}).join('\n')+'\n同意：あり'+(a.who!=='ご本人'?'（ご本人・ご家族の了解あり）':'');
  var d=new Date(),C='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',no='S'+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)+'-';for(var i=0;i<4;i++)no+=C.charAt(Math.floor(Math.random()*C.length));
