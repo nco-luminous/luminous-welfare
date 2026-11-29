@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action https://formsubmit.co https://nco-luminous.github.io; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action https://docs.google.com; frame-src https://docs.google.com; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ご利用診断｜指定障がい福祉事業所るみなす（札幌市清田区）</title>
@@ -92,7 +92,7 @@ pre{white-space:pre-wrap;word-break:break-all;background:#f7f7f7;border:1px dash
 <h4>6. 回答の送信と、経由するサービス</h4>
 <p>回答は、ご利用の方の端末の中で整理されます。送信の操作をするまで、るみなすには届きません。送信の方法によって、次の外部のサービスを通ります。</p>
 <p>・LINEで送る場合：LINEヤフー株式会社のLINE。LINEの表示名とアイコンが、るみなすの担当者に見えます。<br>
-・フォームで送る場合：送信サービス FormSubmit（海外の事業者）。入力したメールアドレスと回答の内容が、このサービスを通って、るみなすのメールに届きます。<br>
+・フォームで送る場合：Google フォーム（Google LLC。海外の事業者）。入力したメールアドレスと回答の内容が、るみなすの Google アカウントに保存され、担当者に通知が届きます。<br>
 ・ほかの機関に相談する場合：ご利用の方ご自身のメールや共有の機能。るみなすには送られません。</p>
 <h4>7. 情報の使いみち</h4>
 <p>送っていただいた内容は、ご相談への回答と、受け入れができるかの検討のためだけに使います。障がいや病気に関する内容を含むため、とくに慎重に扱います。法令にもとづく場合を除き、ご本人の同意なく、ほかの人や機関に渡しません。区役所や相談支援事業所へおつなぎするときは、あらためて確認します。</p>
@@ -217,7 +217,7 @@ pre{white-space:pre-wrap;word-break:break-all;background:#f7f7f7;border:1px dash
 <input type="email" id="mailaddr" maxlength="100" placeholder="example@email.com" autocomplete="email" inputmode="email">
 <button type="button" class="ghost" id="sendmail" style="width:100%;margin-top:10px">フォームで送る</button>
 <p class="err" id="err7b"></p>
-<small class="n">ホームページのお問い合わせと同じ送信サービス（FormSubmit）を通って、るみなすのメールに届きます。入力したアドレスに、<b>送った内容の写しが届きます</b>（差出人は FormSubmit で、英語の見出しが付きます）。届かないときは、アドレスの間違いか、迷惑メールの設定をお確かめください。</small>
+<small class="n">るみなすの Google フォームに送られ、担当者に通知が届きます。お返事は、入力したメールアドレスへお送りします。<b>アドレスに間違いがないか、お確かめください。</b>送った内容の控えは、送信後の画面に出ます。</small>
 <small class="n">お電話でも承ります。011-887-7166（平日 9:00〜17:00）。「ご利用診断をしました」とお伝えください。</small></div>
 <div class="card noprint"><h2>ほかの機関に相談する</h2>
 <p style="margin:0 0 6px">区役所、相談支援事業所、ケアマネジャーなどに相談するときに、上で確かめた内容をそのまま渡せます。この方法では、るみなすには送られません。</p>
@@ -250,14 +250,9 @@ pre{white-space:pre-wrap;word-break:break-all;background:#f7f7f7;border:1px dash
 <div class="nav noprint"><a href="service.html"><button type="button" class="ghost">サービス案内へ戻る</button></a><span></span></div></section>
 </div>
 <div id="printbox"><h2 style="border:0;padding:0">障がい福祉サービスのご相談</h2><pre id="printpre" style="border:0;background:#fff;font-size:11pt"></pre></div>
-<form id="mf" action="https://formsubmit.co/d05f1bceb3a2fd2856a998035365f3df" method="POST" style="display:none">
-<input type="text" name="name"><input type="email" name="email"><input type="text" name="type" value="ご利用診断"><textarea name="message"></textarea>
-<input type="hidden" name="_subject" value="【ご利用診断】">
-<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-<input type="hidden" name="_captcha" value="false">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_cc" value="">
-<input type="hidden" name="_next" value="https://nco-luminous.github.io/luminous-welfare/shindan.html?sent=1">
+<iframe name="gf" id="gf" title="送信用" style="display:none"></iframe>
+<form id="mf" action="https://docs.google.com/forms/d/e/1FAIpQLScb9m9eGh5P-g1YPAUIPdMVnTOP079NcuSyBUWmBPxP-Scz0w/formResponse" method="POST" target="gf" style="display:none">
+<input type="email" name="emailAddress"><input type="text" name="entry.720743327"><textarea name="entry.365978049"></textarea>
 </form>
 <script src="ukeire.js"></script>
 <script>
@@ -390,11 +385,11 @@ function doSend(MODE){var a=A(),m=[];$('err7').style.display='none';$('err7b').s
  var d=new Date(),C='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',no='S'+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)+'-';for(var i=0;i<4;i++)no+=C.charAt(Math.floor(Math.random()*C.length));
  no+='-'+chk(no+body);TXT='【ご利用診断】'+no+'\n'+body;LINEURL='https://line.me/R/oaMessage/%40399mlibt/?'+encodeURIComponent(TXT);
  $('uno').textContent=no;$('out').textContent=TXT;$('svcs2').innerHTML=$('svcs').innerHTML;$('todos2').innerHTML=$('todos').innerHTML;
- if(MODE==='mail'){var mf=$('mf');mf.elements['email'].value=$('mailaddr').value.trim();mf.elements['_cc'].value=$('mailaddr').value.trim();   /* 控えは CC で送る（自動返信は、画像認証を切ったフォームでは働かない仕様） */
-  mf.elements['message'].value=body;   /* 受付番号の行は件名だけに入れる（本文の先頭にあると、送信サービスの迷惑判定で捨てられる。R8.11.29 確認） */
-  mf.elements['name'].value=a.kamei+'（仮名）';mf.elements['_subject'].value='【ご利用診断】'+no;
-  try{sessionStorage.setItem('shindan_sent',JSON.stringify({no:no,txt:TXT,svcs:$('svcs').innerHTML,todos:$('todos').innerHTML}))}catch(x){}
-  mf.submit();return}
+ if(MODE==='mail'){var mf=$('mf');mf.elements['emailAddress'].value=$('mailaddr').value.trim();mf.elements['entry.720743327'].value=no;mf.elements['entry.365978049'].value=TXT;
+  /* 事業用の Google フォームへ送る（見えない枠の中で送信し、この画面にとどまる）。R8.11.29：FormSubmit は文面を迷惑判定で捨てるため変更 */
+  var fin=false,done=function(){if(fin)return;fin=true;go(8);$('s8msg').innerHTML='<b>送信しました。</b>入力したメールアドレスへ、<b>3営業日以内</b>にお返事します。下が、送った内容の控えです。「控えを印刷・保存する」で残せます。';
+   $('again').style.display='none';$('pcnote').style.display='none';$('s8sub').textContent='';COPYMSG='コピーしました。'};
+  $('sendmail').disabled=true;$('sendmail').textContent='送信しています…';$('gf').onload=done;setTimeout(done,6000);mf.submit();return}
  go(8);
  {$('s8msg').innerHTML='LINEで送信ボタンを押すと、受付になります。<b>3営業日以内</b>に、同じトークへお返事します。送った内容は、LINEのトークにも残ります。';$('again').textContent='LINEをもう一度開く';$('again').onclick=function(){window.open(MOBILE?LINEURL:'https://line.me/R/ti/p/%40399mlibt','_blank','noopener')};
   $('s8sub').textContent='LINEが開かないときは、下の内容をコピーして、公式LINE（@399mlibt）に貼り付けて送ってください。';COPYMSG='コピーしました。公式LINEを開いて貼り付けてください。';openLine()}}
