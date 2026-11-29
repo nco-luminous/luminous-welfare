@@ -111,8 +111,8 @@ pre{white-space:pre-wrap;word-break:break-all;background:#f7f7f7;border:1px dash
 <section class="step" id="s3"><div class="card"><h2>3. 障がいや手帳のこと</h2>
 <span class="q">当てはまるもの<span class="hint">　いくつでも</span></span>
 <div data-c="shogai" data-m="1" data-o="体が不自由|難病|知的障がい|精神障がい|発達障がい|目が不自由|その他|わからない"></div><input class="other" data-for="shogai" type="text" name="shogai_o" maxlength="30" placeholder="例：高次脳機能障がい">
-<span class="q">体や行動の様子<span class="hint">　当てはまるものがあれば</span></span>
-<div data-c="jotai" data-m="1" data-o="手足の二つ以上が不自由=手や足の二つ以上が不自由|目が見えにくく一人での外出が難しい=目が見えにくく、一人での外出が難しい|行動面でいつも見守りが要る=行動の面で、いつも見守りが要る"></div>
+<span class="q">体や行動の様子<span class="hint">　いくつでも。当てはまるものがあれば</span></span>
+<div data-c="jotai" data-m="1" data-o="手足の二つ以上が不自由=両手・両足のうち、二つ以上が不自由（例：両足、右手と右足）|手足の一つが不自由=両手・両足のうち、一つが不自由|座った姿勢を保つのが難しい|目が見えにくく一人での外出が難しい=目が見えにくく、一人での外出が難しい|耳が聞こえにくい|話すこと・伝えることが難しい|行動面でいつも見守りが要る=行動の面で、いつも見守りが要る|医療的ケアを受けている=たんの吸引・経管栄養・呼吸器などを使っている"></div>
 <span class="q">障害者手帳</span><div data-c="techo" data-o="持っている|持っていない|わからない"></div>
 <span class="q">受給者証<span class="hint">　障害福祉サービスを使うための証明書です</span></span><div data-c="jukyu" data-o="持っている|申請中|持っていない|わからない"></div>
 <span class="q">障害支援区分<span class="hint">　受給者証に書いてあります</span></span><div data-c="kubun" data-o="区分1=1|区分2=2|区分3=3|区分4=4|区分5=5|区分6=6|まだ・わからない"></div>
@@ -123,7 +123,7 @@ pre{white-space:pre-wrap;word-break:break-all;background:#f7f7f7;border:1px dash
 
 <section class="step" id="s4"><div class="card"><h2>4. 困っていること・頼みたいこと</h2>
 <span class="q">当てはまるもの<span class="req">必須</span><span class="hint">　いくつでも</span></span>
-<div data-c="komari" data-m="1" data-o="入浴=お風呂|排せつ=トイレ|食事|着替え・身支度|移乗・体位変換=ベッドや車いすへの移動|掃除・洗濯・調理・買い物=掃除・洗濯・料理・買い物|通院の付き添い|外出・余暇の付き添い=外出・おでかけの付き添い|長時間の見守り=長い時間そばにいてほしい|夜間の支援=夜の支援|医療的ケア=たんの吸引・経管栄養など|家族の負担を減らしたい=家族が休めるよう預かってほしい|日中に通う場所=日中に通える場所がほしい|その他"></div><input class="other" data-for="komari" type="text" name="komari_o" maxlength="40" placeholder="例：薬の管理">
+<div data-c="komari" data-m="1" data-o="入浴=お風呂|排せつ=トイレ|食事|着替え・身支度|移乗・体位変換=ベッドや車いすへの移動|掃除・洗濯・調理・買い物=掃除・洗濯・料理・買い物|通院の付き添い|外出・余暇の付き添い=外出・おでかけの付き添い|長時間の見守り=長い時間そばにいてほしい|夜間の支援|医療的ケア=たんの吸引・経管栄養など|家族の負担を減らしたい=家族が休めるよう預かってほしい|日中に通う場所=日中に通える場所がほしい|その他"></div><input class="other" data-for="komari" type="text" name="komari_o" maxlength="40" placeholder="例：薬の管理">
 <span class="q">いつから使いたいですか</span><div data-c="jiki" data-o="できるだけ早く|1〜3か月以内|まだ情報を集めている"></div>
 <span class="q">ヘルパーの性別の希望</span><div data-c="helper" data-o="女性を希望=女性|男性を希望=男性|どちらでも"></div>
 <p class="err"></p></div>
@@ -235,7 +235,7 @@ function shindan(a){var S=[],T=[],k=a.komari,sh=a.shogai,jo=a.jotai,has=function
   else if(nyuin)S.push({o:1,t:'入院中の重度訪問介護',d:'入院前から重度訪問介護を使っていた、区分4以上の方に限られます。',n:'病院の相談員、区役所へ'});
   else if(kn>=4&&(nishi||koudou))S.push({o:U.juho?0:1,t:'重度訪問介護',d:'重い障がいのある方に、長い時間そばにいて、介助と見守りをまとめて行います。',n:U.juho?R:W});
   else if(kn>=1&&kn<=3)S.push({o:1,t:'重度訪問介護',d:'区分4以上が条件のため、いまの区分では使えません。居宅介護の時間を増やす方法などを相談できます。',n:K});
-  else S.push({o:U.juho?0:1,t:'重度訪問介護（使える可能性があります）',d:'長い時間そばにいて、介助と見守りをまとめて行うサービスです。区分4以上で、手足の二つ以上が不自由、または行動面で常に見守りが要る方が対象です。初めての方は、相談支援事業所の計画が必要です。',n:K+'。'+(U.juho?'るみなすにもご相談いただけます':W)})}
+  else S.push({o:U.juho?0:1,t:'重度訪問介護（使える可能性があります）',d:'長い時間そばにいて、介助と見守りをまとめて行うサービスです。区分4以上で、両手・両足のうち二つ以上が不自由、または行動面で常に見守りが要る方が対象です。初めての方は、相談支援事業所の計画が必要です。',n:K+'。'+(U.juho?'るみなすにもご相談いただけます':W)})}
  if(has('外出・余暇の付き添い')&&!nyusho){
   if(me)S.push({o:1,t:'同行援護',d:'目の不自由な方の外出に付き添い、移動と情報の支援をします。区分の認定は要りません。外出の支援は、こちらが先になります。',n:'るみなすでは行っていません。区役所か、同行援護の事業所へ'});
   else if(a.chiiki==='札幌市以外')S.push({o:1,t:'移動支援',d:'おでかけにヘルパーが付き添うサービスです。内容は市町村ごとに違います。',n:'お住まいの市町村の窓口へ'});
@@ -249,7 +249,7 @@ function shindan(a){var S=[],T=[],k=a.komari,sh=a.shogai,jo=a.jotai,has=function
  else if(a.jukyu==='申請中')T.push('申請中とのこと、決定が出るまでの間に、受け入れの準備を進められます。下の「るみなすに相談する」から送ってください。');
  else{T.push('<b>1.</b> お住まいの区の区役所（保健福祉課）か、相談支援事業所に「障害福祉サービスを使いたい」と相談します。');T.push('<b>2.</b> 申請 → 聞き取りの調査 → '+(kodomo?'':'区分の認定 → ')+'計画の案を出す → 受給者証が届く、という順に進みます。2か月ほどかかることがあります。');T.push('<b>3.</b> 受給者証が届いたら、事業所と契約して利用を始めます。申請はご本人・ご家族が行います。るみなすは、書き方のお手伝いと情報のご案内をします（無料）。')}
  if(a.chiiki==='札幌市以外')T.push('お住まいが札幌市以外の場合、るみなすでは対応できないことがあります。まずはご相談ください。');
- if(has('医療的ケア'))T.push('たんの吸引などの医療的なケアは、対応できるヘルパーと医師の指示が必要です。くわしくは面談で伺います。');
+ if(has('医療的ケア')||jo.indexOf('医療的ケアを受けている')>=0)T.push('たんの吸引などの医療的なケアは、対応できるヘルパーと医師の指示が必要です。くわしくは面談で伺います。');
  return{S:S,T:T}}
 function matchHTML(a){var c=matchCount(),n=c['◎']+c['△']+c['×'],x=V('jikan_x'),r=shindan(a),ts=r.S.map(function(s){return s.t}).join('|');
  var kyo=ts.indexOf('居宅介護')>=0,ju=ts.indexOf('重度訪問介護')>=0&&!U.juho&&ts.indexOf('いまの区分では')<0,ido=ts.indexOf('移動支援（札幌市）')>=0&&!U.ido;
