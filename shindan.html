@@ -204,11 +204,11 @@ pre{white-space:pre-wrap;word-break:break-all;background:#f7f7f7;border:1px dash
 </div>
 <div id="printbox"><h2 style="border:0;padding:0">障がい福祉サービスのご相談</h2><pre id="printpre" style="border:0;background:#fff;font-size:11pt"></pre></div>
 <form id="mf" action="https://formsubmit.co/d05f1bceb3a2fd2856a998035365f3df" method="POST" style="display:none">
-<input type="email" name="email"><textarea name="内容"></textarea>
+<input type="text" name="name"><input type="email" name="email"><input type="text" name="type" value="ご利用診断"><textarea name="message"></textarea>
 <input type="hidden" name="_subject" value="【ご利用診断】">
 <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <input type="hidden" name="_captcha" value="false">
-<input type="hidden" name="_template" value="box">
+<input type="hidden" name="_template" value="table">
 <input type="hidden" name="_autoresponse" value="ご利用診断を受け付けました。内容を確認し、3営業日以内にこのメールアドレスへお返事します。下は、お送りいただいた内容の控えです。お急ぎの方はお電話ください（011-887-7166・平日 9:00〜17:00）。指定障がい福祉事業所 るみなす">
 <input type="hidden" name="_next" value="https://nco-luminous.github.io/luminous-welfare/shindan.html?sent=1">
 </form>
@@ -342,7 +342,7 @@ function doSend(MODE){var a=A(),m=[];$('err7').style.display='none';$('err7b').s
  var d=new Date(),C='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',no='S'+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)+'-';for(var i=0;i<4;i++)no+=C.charAt(Math.floor(Math.random()*C.length));
  no+='-'+chk(no+body);TXT='【ご利用診断】'+no+'\n'+body;LINEURL='https://line.me/R/oaMessage/%40399mlibt/?'+encodeURIComponent(TXT);
  $('uno').textContent=no;$('out').textContent=TXT;$('svcs2').innerHTML=$('svcs').innerHTML;$('todos2').innerHTML=$('todos').innerHTML;
- if(MODE==='mail'){var mf=$('mf');mf.elements['email'].value=$('mailaddr').value.trim();mf.elements['内容'].value=TXT;mf.elements['_subject'].value='【ご利用診断】'+no;
+ if(MODE==='mail'){var mf=$('mf');mf.elements['email'].value=$('mailaddr').value.trim();mf.elements['message'].value=TXT;mf.elements['name'].value=a.kamei+'（仮名）';mf.elements['_subject'].value='【ご利用診断】'+no;
   try{sessionStorage.setItem('shindan_sent',JSON.stringify({no:no,txt:TXT,svcs:$('svcs').innerHTML,todos:$('todos').innerHTML}))}catch(x){}
   mf.submit();return}
  go(8);
