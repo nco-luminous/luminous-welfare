@@ -117,6 +117,10 @@ pre{white-space:pre-wrap;word-break:break-all;background:#f7f7f7;border:1px dash
 <span class="q">障害支援区分<span class="hint">　受給者証に書いてあります</span></span><div data-c="kubun" data-o="区分1=1|区分2=2|区分3=3|区分4=4|区分5=5|区分6=6|まだ・わからない"></div>
 <div class="sub" id="q40"><span class="q">次の病気が原因で、介護が必要になりましたか<span class="hint">　がん（末期）、関節リウマチ、ALS、脳梗塞・脳出血、パーキンソン病、脊髄小脳変性症、初老期の認知症、糖尿病の合併症など（介護保険の特定疾病）</span></span><div data-c="tokutei" data-o="はい|いいえ|わからない"></div></div>
 <span class="q">介護保険の「要介護・要支援」の認定</span><div data-c="kaigo" data-o="受けている|受けていない|わからない"></div>
+<div class="sub" id="qkaigo"><span class="q">要介護度<span class="hint">　介護保険の被保険者証に書いてあります</span></span><div data-c="yokaigo" data-o="要支援1|要支援2|要介護1|要介護2|要介護3|要介護4|要介護5|わからない"></div>
+<span class="q">担当のケアマネジャー</span><div data-c="caremane" data-o="いる|いない|わからない"></div>
+<span class="q">いま使っている介護保険のサービス<span class="hint">　いくつでも</span></span><div data-c="kaigosvc" data-m="1" data-o="訪問介護（ヘルパー）|訪問看護|デイサービス・デイケア|ショートステイ|訪問入浴|福祉用具・住宅改修|その他|使っていない"></div><input class="other" data-for="kaigosvc" type="text" name="kaigosvc_o" maxlength="30" placeholder="例：訪問リハビリ">
+<span class="q">介護保険の限度額（使える上限）まで使っていますか</span><div data-c="gendo" data-o="上限まで使っている|まだ余裕がある|わからない"></div></div>
 <p class="err"></p></div>
 <div class="nav"><button type="button" class="ghost" data-go="2">戻る</button><button type="button" data-go="4">次へ</button></div></section>
 
@@ -147,7 +151,21 @@ pre{white-space:pre-wrap;word-break:break-all;background:#f7f7f7;border:1px dash
 <small class="n">※この結果は目安です。使えるかどうかと時間数は、札幌市（区役所）が決めます。申請から決定まで、2か月ほどかかることがあります。</small></div>
 <div class="card"><h2>次にすること</h2><div id="todos"></div></div>
 <div class="nav noprint"><button type="button" class="ghost" data-go="5">戻る</button><button type="button" data-go="7">るみなすに相談する</button></div>
-<small class="n noprint">相談せずに、このまま閉じてもかまいません。</small></section>
+<small class="n noprint">相談せずに、このまま閉じてもかまいません。</small>
+<div class="card noprint"><h2>ほかの機関に相談する</h2>
+<p style="margin:0 0 6px">区役所、相談支援事業所、ケアマネジャーなどに相談するときに、いま答えた内容をそのまま渡せます。るみなすには送られません。</p>
+<span class="q" style="margin-top:4px">相談する先</span>
+<div class="opts" id="osaki"></div>
+<span class="q">相談先のメールアドレス<span class="hint">　メールで送る場合だけ</span></span>
+<input type="email" id="oaddr" maxlength="100" placeholder="example@email.com" inputmode="email" autocomplete="off">
+<button type="button" id="omail" style="width:100%;margin-top:10px">この内容をメールで送る</button>
+<small class="n">お使いのメールの画面が、宛先と内容が入った状態で開きます。送信ボタンを押すと、相談先に届きます。</small>
+<p class="err" id="oerr"></p>
+<p style="margin:16px 0 6px;font-weight:700">LINEやメールに添付して渡す</p>
+<button type="button" class="ghost" id="oshare" style="width:100%;display:none">ファイルを共有する（LINE・メールなど）</button>
+<button type="button" class="ghost" id="ofile" style="width:100%;margin-top:8px">添付用のファイルを受け取る</button>
+<button type="button" class="ghost" onclick="window.print()" style="width:100%;margin-top:8px">印刷する・PDFで保存する</button>
+<small class="n" id="omsg">ファイルには、答えた内容と診断の結果が入ります。お名前は仮名のままです。</small></div></section>
 
 <section class="step" id="s7">
 <div class="card"><h2>内容の確認</h2><p style="margin:0 0 6px">この内容で送ります。直すときは、右の「直す」を押してください。</p>
@@ -203,6 +221,7 @@ function V(n){var e=f.elements[n];if(!e)return'';if(e instanceof RadioNodeList){
 function paint(){f.querySelectorAll('.opts input').forEach(function(i){i.parentNode.classList.toggle('on',i.checked)});
  var w=V('who');f.querySelectorAll('[data-who]').forEach(function(d){d.style.display=d.dataset.who===w?'block':'none'});
  $('ryo').style.display=V('kettei')==='決定している'?'block':'none';
+ $('qkaigo').style.display=V('kaigo')==='受けている'?'block':'none';
  $('q40').style.display=V('nendai')==='40〜64歳'?'block':'none';
  f.querySelectorAll('.other').forEach(function(i){var v=V(i.dataset.for);i.style.display=(v==='その他'||(v.indexOf&&v.indexOf('その他')>=0&&Array.isArray(v)))?'block':'none'})}
 f.addEventListener('change',function(e){ /* 「わからない」「まだ決まっていない」は単独で選ぶ */
@@ -226,8 +245,9 @@ function jikanText(){var out=[];U.days.forEach(function(d,i){var run=null,p=[];U
  var x=V('jikan_x');if(x.indexOf('夜間も希望')>=0)out.push('夜間も希望');if(!out.length&&x.indexOf('まだ決まっていない')>=0)out.push('まだ決まっていない');return out.join('・')}
 function matchCount(){var c={'◎':0,'△':0,'×':0};Object.keys(sel).forEach(function(k){var p=k.split('-');c[mark(+p[0],p[1])]++});return c}
 /* 回答を集める */
-function A(){var a={};['who','zokugara','zokugara_o','soudan','keikaku','kettei','ryo_shintai','ryo_kaji','ryo_tsuin','ryo_juho','ryo_ido','shisetsu','shisetsu_o','shisetsu_mei','taiin','tachiba','tachiba_o','kamei','nendai','seibetsu','chiiki','kurashi','kurashi_o','shogai','shogai_o','jotai','techo','jukyu','kubun','tokutei','kaigo','komari','komari_o','jiki','helper','kaisu','nagasa','jiyu','website'].forEach(function(n){a[n]=V(n)});
+function A(){var a={};['who','zokugara','zokugara_o','soudan','keikaku','kettei','ryo_shintai','ryo_kaji','ryo_tsuin','ryo_juho','ryo_ido','shisetsu','shisetsu_o','shisetsu_mei','taiin','tachiba','tachiba_o','kamei','nendai','seibetsu','chiiki','kurashi','kurashi_o','shogai','shogai_o','jotai','techo','jukyu','kubun','tokutei','kaigo','yokaigo','caremane','kaigosvc','kaigosvc_o','gendo','komari','komari_o','jiki','helper','kaisu','nagasa','jiyu','website'].forEach(function(n){a[n]=V(n)});
  if(a.nendai!=='40〜64歳')a.tokutei='';if(a.kettei!=='決定している')['ryo_shintai','ryo_kaji','ryo_tsuin','ryo_juho','ryo_ido'].forEach(function(n){a[n]=''});
+ if(a.kaigo!=='受けている'){a.yokaigo='';a.caremane='';a.kaigosvc=[];a.gendo=''}
  a.jikan=jikanText();return a}
 function oth(v,o){return v==='その他'&&o?o:v}
 function othL(l,o){return l.map(function(x){return x==='その他'&&o?'その他（'+o+'）':x}).join('、')}
@@ -240,6 +260,7 @@ function shindan(a){var S=[],T=[],k=a.komari,sh=a.shogai,jo=a.jotai,has=function
  var R='るみなすで対応しています',K='区役所か相談支援事業所で確認してください',W='るみなすでは、いま新しい受け入れ枠がありません。ご希望はお聞かせください';
  if(nyusho)S.push({o:1,t:'施設に入所している間',d:'自宅に来るヘルパーや移動支援は、原則として使えません。退所のあとの暮らしについては、ご相談いただけます。',n:'入所先の相談員、区役所へ'});
  if(kourei||a.kaigo==='受けている'||a.tokutei==='はい')S.push({o:1,t:'介護保険のサービス',d:'65歳以上の方、介護保険の認定を受けている方、40〜64歳で特定の病気が原因の方は、原則として介護保険が先になります。介護保険に無いサービスや、足りない分は、障害福祉サービスを使える場合があります（区役所が個別に判断します）。',n:'ケアマネジャー、地域包括支援センター、区役所へ'});
+ if(a.kaigo==='受けている'&&a.gendo==='上限まで使っている')S.push({o:1,t:'介護保険の上限まで使っている方',d:'介護保険だけでは足りない分を、障害福祉サービスで補える場合があります。区役所が、障がいの状況と必要な支援を見て個別に判断します。',n:'担当のケアマネジャーと、区役所の保健福祉課へ'});
  if(!nyusho&&(shintai||kaji||tsuin)){var d='ヘルパーが自宅に来て、'+[shintai?'お風呂・トイレ・食事などの介助':'',kaji?'掃除・洗濯・料理などの家事':'',tsuin?'通院の付き添い':''].filter(Boolean).join('、')+'を手伝います。';
   d+=kodomo?'お子さんも使えます（区分の認定はありません）。':(kn>=1?'':'障害支援区分1以上が条件です。');
   if(kaji&&a.kurashi==='家族と同居')d+='家事の手伝いは、一人暮らしの方や、ご家族が病気・障がい・仕事などで家事が難しい場合が対象です。';
@@ -282,7 +303,7 @@ function rows(a,r){var who=a.who;if(who==='ご家族'&&a.zokugara)who+='（'+oth
  return[['記入者',who,1],['相談事業所',a.who==='担当相談員'?a.soudan:'',1],['計画',a.who==='担当相談員'?a.keikaku:'',1],['支給決定',a.who==='担当相談員'?a.kettei:'',1],['支給量',a.who==='担当相談員'?ryo:'',1],
  ['関係施設',a.who==='関係施設'?[oth(a.shisetsu,a.shisetsu_o),a.shisetsu_mei].filter(Boolean).join(' '):'',1],['退院退所',a.who==='関係施設'?a.taiin:'',1],
  ['仮名',a.kamei,2],['年代',a.nendai,2],['性別',a.seibetsu,2],['地域',a.chiiki,2],['暮らし',oth(a.kurashi,a.kurashi_o),2],
- ['障がい',othL(a.shogai,a.shogai_o),3],['様子',a.jotai.join('、'),3],['特定疾病',a.tokutei,3],['手帳',a.techo,3],['受給者証',a.jukyu,3],['区分',a.kubun,3],['介護保険',a.kaigo,3],
+ ['障がい',othL(a.shogai,a.shogai_o),3],['様子',a.jotai.join('、'),3],['特定疾病',a.tokutei,3],['手帳',a.techo,3],['受給者証',a.jukyu,3],['区分',a.kubun,3],['介護保険',a.kaigo,3],['要介護度',a.yokaigo,3],['ケアマネ',a.caremane,3],['介護サービス',othL(a.kaigosvc,a.kaigosvc_o),3],['限度額',a.gendo,3],
  ['困りごと',othL(a.komari,a.komari_o),4],['開始時期',a.jiki,4],['ヘルパー',a.helper,4],
  ['希望日時',a.jikan,5],['回数',[a.kaisu,a.nagasa?'1回'+a.nagasa:''].filter(Boolean).join('・'),5],['空き照合',n?'◎'+c['◎']+' △'+c['△']+' ×'+c['×']:'',0],['自由記入',a.jiyu.replace(/\n/g,' ／ '),5],
  ['診断',r?r.S.map(function(s){return s.t}).join('、'):'',0]].filter(function(x){return x[1]})}
@@ -330,6 +351,20 @@ var MOBILE=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 function openLine(){if(MOBILE)window.open(LINEURL,'_blank','noopener');else{$('pcnote').style.display='block';$('again').textContent='公式LINEを開く（内容は貼り付けてください）'}}
 $('copy').onclick=function(){var ok=function(){$('copied').textContent=COPYMSG},ng=function(){$('copied').textContent='コピーできませんでした。下の文字を長押しして選んでください。'};
  if(navigator.clipboard)navigator.clipboard.writeText(TXT).then(ok,ng);else ng()};
+/* ほかの機関に相談する：るみなすには送らない。ご本人のメール・共有機能で渡す */
+(function(){var names=['区役所の保健福祉課','相談支援事業所','ケアマネジャー・地域包括支援センター','病院の相談室','その他'],sel=names[0],box=$('osaki');
+ names.forEach(function(n,i){var b=document.createElement('label');b.textContent=n;b.tabIndex=0;if(!i)b.className='on';b.onclick=function(){sel=n;[].forEach.call(box.children,function(c){c.classList.toggle('on',c===b)})};box.appendChild(b)});
+ function otxt(){var a=A(),r=shindan(a),d=new Date();
+  return'【障がい福祉サービスのご相談】\n'+sel+' ご担当者さま\n\nサービスの利用について相談したく、状況をまとめました。'+(a.who!=='ご本人'?'（記入：'+a.who+'）':'')+'\n\n'
+   +rows(a,null).filter(function(x){return x[2]&&x[0]!=='記入者'}).map(function(x){return x[0]+'：'+x[1]}).join('\n')
+   +'\n\n参考（るみなすのホームページ「ご利用診断」が出した目安。決定ではありません）：'+r.S.map(function(s){return s.t}).join('、')
+   +'\n作成日：'+d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日\n※お名前は仮名です。くわしい内容は、ご連絡のうえお伝えします。'}
+ function ofile(){var d=new Date(),n='ご相談用_ご利用診断の結果_'+d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)+'.txt';return new File(['\ufeff'+otxt()],n,{type:'text/plain'})}
+ $('omail').onclick=function(){var v=$('oaddr').value.trim(),e=$('oerr');if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){e.textContent='相談先のメールアドレスを、正しく入れてください。';e.style.display='block';return}e.style.display='none';
+  location.href='mailto:'+encodeURIComponent(v)+'?subject='+encodeURIComponent('障がい福祉サービスのご相談')+'&body='+encodeURIComponent(otxt())};
+ $('ofile').onclick=function(){var f=ofile(),u=URL.createObjectURL(f),l=document.createElement('a');l.href=u;l.download=f.name;document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},3000);$('omsg').textContent='ファイルを保存しました。LINEやメールの「ファイルを添付」から選んでください。'};
+ try{if(navigator.canShare&&navigator.canShare({files:[new File(['x'],'x.txt',{type:'text/plain'})]})){$('oshare').style.display='block';$('oshare').onclick=function(){var f=ofile();navigator.share({files:[f],title:'障がい福祉サービスのご相談'}).catch(function(){})}}}catch(x){}
+})();
 $('gdate').textContent=U.date;drawGrid();paint();go(0);
 if(/[?&]sent=1/.test(location.search)){var sv=null;try{sv=JSON.parse(sessionStorage.getItem('shindan_sent')||'null');sessionStorage.removeItem('shindan_sent')}catch(x){}
  try{history.replaceState(null,'',location.pathname)}catch(x){}
