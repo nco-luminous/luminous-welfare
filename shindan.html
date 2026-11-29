@@ -342,7 +342,8 @@ function doSend(MODE){var a=A(),m=[];$('err7').style.display='none';$('err7b').s
  var d=new Date(),C='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',no='S'+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)+'-';for(var i=0;i<4;i++)no+=C.charAt(Math.floor(Math.random()*C.length));
  no+='-'+chk(no+body);TXT='【ご利用診断】'+no+'\n'+body;LINEURL='https://line.me/R/oaMessage/%40399mlibt/?'+encodeURIComponent(TXT);
  $('uno').textContent=no;$('out').textContent=TXT;$('svcs2').innerHTML=$('svcs').innerHTML;$('todos2').innerHTML=$('todos').innerHTML;
- if(MODE==='mail'){var mf=$('mf');mf.elements['email'].value=$('mailaddr').value.trim();mf.elements['message'].value=TXT;mf.elements['name'].value=a.kamei+'（仮名）';mf.elements['_subject'].value='【ご利用診断】'+no;
+ if(MODE==='mail'){var mf=$('mf');mf.elements['email'].value=$('mailaddr').value.trim();mf.elements['message'].value=body;   /* 受付番号の行は件名だけに入れる（本文の先頭にあると、送信サービスの迷惑判定で捨てられる。R8.11.29 確認） */
+  mf.elements['name'].value=a.kamei+'（仮名）';mf.elements['_subject'].value='【ご利用診断】'+no;
   try{sessionStorage.setItem('shindan_sent',JSON.stringify({no:no,txt:TXT,svcs:$('svcs').innerHTML,todos:$('todos').innerHTML}))}catch(x){}
   mf.submit();return}
  go(8);
